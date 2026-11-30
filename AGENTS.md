@@ -30,6 +30,8 @@ how to direct an agent, not to become a programmer.
 
 ## What this project is about
 
-See `README.md`. In short: the tool reads a web page, finds every
-outside address the page loads things from, and checks those addresses
-against `data/known_trackers.csv`.
+Prompt leak detector: do AI chatbots send what I type to advertising and tracking companies, and does rejecting cookies change that? See README.md for the question, input, output and check.
+
+- backend.py reads the sample in data/ and writes output/result.csv (columns site, after_accept, after_reject). The tests in test_backend.py check this part.
+- frontend.py reads only output/result.csv and writes output/report.html.
+- For now we use made-up sample data only (data/sample_requests.csv). No data collection yet.
