@@ -34,7 +34,9 @@ Ghost ID detector: does an AI chatbot page let outside companies recognise my de
 
 - backend.py reads three network logs (visits A, B, C) and, if present, the fingerprinting-feature lists beside them, and writes output/result.csv and output/about.json. test_backend.py checks this part.
 - app.py is the user interface (Streamlit). It only reads output/result.csv and output/about.json and computes nothing.
-- collect.py makes visits A and B (Chromium) and C (Firefox) with Playwright on one laptop and watches which scripts use fingerprinting features. It only watches, must stop on any robot check and never try to get around it.
+- collect.py makes visits A and B (Chromium) and C (Firefox) with Playwright on one laptop, and with --vary D (other screen size) and E (other time zone). It watches which scripts use fingerprinting features and saves what the browser reports about the device. It only watches, waits for the person on robot checks and cookie screens, and never tries to get around them.
+- backend.py looks in three places: IDs sent, IDs that came back from servers, and raw device details sent. which_detail.py compares ghost IDs with visits D and E.
+- demo/demo_site.py is a made-up chatbot with trackers whose ghost IDs are known; test_demo.py must keep finding them.
 - The sample logs in data/ are fictional and made by data/make_samples.py. Real logs go in data/real/, which is never committed.
 
 ## Rules

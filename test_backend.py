@@ -55,6 +55,10 @@ class SampleVisits(unittest.TestCase):
         # It is only flagged because the same company's script used 3 or more fingerprinting features.
         self.assertEqual(self.verdict("Hw8Ks2Lp0Qn4Zt6X"), "possible ghost ID")
 
+    def test_a_site_key_in_a_script_address_is_not_a_possible_ghost_id(self):
+        # Real run on Copilot, Dec 7: Clarity's tag xb4wsyn0y3 was flagged, but it is the same for every visitor.
+        self.assertNotIn("xb4wsyn0y3", {row["value"] for row in self.rows if "ghost" in row["verdict"]})
+
     def test_fingerprinting_features_are_counted_per_company(self):
         counts = {row["site"]: row["fingerprint_features"] for row in self.rows}
         self.assertEqual(counts["adnet-example.test"], "5")

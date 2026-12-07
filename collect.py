@@ -4,6 +4,7 @@
 
 runs three visits one after another, each in a fresh browser with no cookies or saved data:
   A = Chromium, B = Chromium again, C = Firefox (a different browser engine)
+and with --vary two more: D = Chromium with another screen size, E = Chromium with another time zone
 For every visit it saves the network log (data/real/visit_X.har), which scripts used
 browser features that are typical for fingerprinting (data/real/visit_X_apis.json), and what the
 browser reports about the device, like screen size and graphics card (data/real/visit_X_device.json).
@@ -25,7 +26,12 @@ ROBOT_CHECK_WORDS = ("captcha", "are you a robot", "verify you are human", "i'm 
                      "just a moment", "checking your browser")
 # Robot checks often run in a hidden frame, so their words never show on the page itself.
 ROBOT_CHECK_FRAMES = ("challenges.cloudflare.com", "hcaptcha.com", "google.com/recaptcha", "arkoselabs.com")
-BROWSER_OF = {"A": "chromium", "B": "chromium", "C": "firefox"}
+BROWSER_OF = {"A": "chromium", "B": "chromium", "C": "firefox", "D": "chromium", "E": "chromium"}
+# --vary: the same Chromium with one detail changed, to see which detail a ghost ID depends on.
+CHANGE_OF = {
+    "D": {"screen": {"width": 2560, "height": 1440}, "viewport": {"width": 1600, "height": 900}},  # other screen size
+    "E": {"timezone_id": "America/New_York"},  # other time zone
+}
 
 # Runs in every page and frame before the site's own scripts. It only watches: each wrapped
 # feature still works normally, and the first call per feature and script is reported once.
@@ -136,7 +142,7 @@ def visit(url, name, message, wait, headless, engine=None, wait_for_me=False, ou
     calls = []
     with sync_playwright() as p:
         browser = getattr(p, engine).launch(headless=headless)
-        context = browser.new_context(record_har_path=str(har_path))
+        context = browser.new_context(record_har_path=str(har_path), **CHANGE_OF.get(name, {}))
         context.expose_binding("__ghostReport", lambda source, api, script: calls.append({"api": api, "script": script}))
         context.add_init_script(WATCH_FINGERPRINT_APIS)
         page = context.new_page()
@@ -181,7 +187,7 @@ def main():
     parser.add_argument("url", help="the chatbot's web address")
     which = parser.add_mutually_exclusive_group(required=True)
     which.add_argument("--all", action="store_true", help="visits A, B and C, one after another")
-    which.add_argument("--visit", choices=["A", "B", "C"], help="only this visit")
+    which.add_argument("--visit", choices=list(BROWSER_OF), help="only this visit")
     parser.add_argument("--browser", choices=["chromium", "firefox", "webkit"],
                         help="override the browser for --visit (e.g. on another computer)")
     parser.add_argument("--message", default="hello, what is the weather like today",
@@ -189,10 +195,12 @@ def main():
     parser.add_argument("--wait", type=int, default=10, help="seconds to wait after loading and after typing")
     parser.add_argument("--headless", action="store_true", help="no visible window")
     parser.add_argument("--out", default=str(REAL), help="folder for the logs (default data/real)")
+    parser.add_argument("--vary", action="store_true",
+                        help="with --all: two more Chromium visits, D with another screen size, E with another time zone")
     parser.add_argument("--wait-for-me", action="store_true",
                         help="if a robot check shows, pause so that you can solve it yourself (visible browser only)")
     args = parser.parse_args()
-    names = ["A", "B", "C"] if args.all else [args.visit]
+    names = (["A", "B", "C"] + (["D", "E"] if args.vary else [])) if args.all else [args.visit]
     for name in names:
         if not visit(args.url, name, args.message, args.wait, args.headless, args.browser, args.wait_for_me, args.out):
             return 1

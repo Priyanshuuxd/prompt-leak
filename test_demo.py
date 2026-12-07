@@ -34,7 +34,7 @@ class DemoSite(unittest.TestCase):
         logs, out = Path(cls.folder.name) / "logs", Path(cls.folder.name) / "out"
         try:
             cls.collected = subprocess.run(
-                [sys.executable, "collect.py", f"http://chat.localhost:{PORT}", "--all", "--headless",
+                [sys.executable, "collect.py", f"http://chat.localhost:{PORT}", "--all", "--vary", "--headless",
                  "--wait", "3", "--out", str(logs)], cwd=PROJECT_FOLDER, capture_output=True, text=True)
         finally:
             server.shutdown()
@@ -42,8 +42,12 @@ class DemoSite(unittest.TestCase):
         subprocess.run([sys.executable, "backend.py", "--site", "chat.localhost", "--output", str(out),
                         *[arg for v in "abc" for arg in (f"--{v}", str(logs / f"visit_{v.upper()}.har"))]],
                        cwd=PROJECT_FOLDER, capture_output=True, text=True, check=True)
+        subprocess.run([sys.executable, "which_detail.py", "--site", "chat.localhost", "--logs", str(logs),
+                        "--output", str(out)], cwd=PROJECT_FOLDER, capture_output=True, text=True, check=True)
         with (out / "result.csv").open(encoding="utf-8", newline="") as file:
             cls.rows = list(csv.DictReader(file))
+        with (out / "which_detail.csv").open(encoding="utf-8", newline="") as file:
+            cls.details = {row["site"]: row["depends_on"] for row in csv.DictReader(file)}
         cls.about = json.loads((out / "about.json").read_text(encoding="utf-8"))
         cls.device = json.loads((logs / "visit_A_device.json").read_text(encoding="utf-8"))
 
@@ -75,6 +79,11 @@ class DemoSite(unittest.TestCase):
     def test_harmless_analytics_is_not_called_a_ghost_id(self):
         self.assertEqual(self.ghosts("analytics.localhost"), [])
         self.assertIn("SITEKEY7demo", {row["value"] for row in self.rows if row["verdict"] == "setting"})
+
+    def test_changing_one_detail_shows_what_the_ghost_ids_are_built_from(self):
+        # Both demo trackers use screen size and time zone, so both IDs change when either one changes.
+        self.assertEqual(self.details, {"fp-client.localhost": "screen size and time zone",
+                                        "fp-server.localhost": "screen size and time zone"})
 
     def test_the_page_info_names_both_trackers(self):
         self.assertEqual(self.about["ghost_sites"], ["fp-client.localhost", "fp-server.localhost"])

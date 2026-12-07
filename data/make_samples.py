@@ -5,13 +5,13 @@ from pathlib import Path
 HERE = Path(__file__).parent
 
 
-def entry(url, method="GET", headers=None, body=None, answer=None, answer_headers=None):
+def entry(url, method="GET", headers=None, body=None, answer=None, answer_headers=None, answer_type="application/json"):
     request = {"method": method, "url": url,
                "headers": [{"name": k, "value": v} for k, v in (headers or {}).items()]}
     if body:
         request["postData"] = {"mimeType": "application/json", "text": body}
     response = {"status": 200, "headers": [{"name": k, "value": v} for k, v in (answer_headers or {}).items()],
-                "content": {"mimeType": "application/json", "text": answer or ""}}
+                "content": {"mimeType": answer_type, "text": answer or ""}}
     return {"request": request, "response": response}
 
 
@@ -31,6 +31,8 @@ def har(fp, dc, session, ref, visitor, request_id, device_cookie, gpu, robot_che
               body=json.dumps({"screen": "1920x1080", "timeZone": "Europe/Berlin"}),
               answer=json.dumps({"visitorId": visitor}),
               answer_headers={"Set-Cookie": f"vid={visitor}; Path=/", "X-Request-Id": request_id}),
+        # A site key in a script's address, the same for every visitor (Microsoft Clarity on Copilot, Dec 7).
+        entry("https://www.clarity.ms/tag/xb4wsyn0y3", answer="/* clarity */", answer_type="application/javascript"),
     ]
     if robot_check:  # a Cloudflare bot check, shown to Chromium only, as on chatgpt.com on Dec 7
         entries.append(entry("https://challenges.cloudflare.com/turnstile/v0/api.js?sitekey=0x4AAAAAAADnPIDROrmt1Wwj"))
@@ -41,6 +43,8 @@ FINGERPRINT_SCRIPT = "https://fp.adnet-example.test/fp.js"
 APIS = [{"api": api, "script": FINGERPRINT_SCRIPT} for api in
         ("canvas.toDataURL", "webgl.getParameter", "audio.startRendering", "navigator.plugins", "screen.colorDepth")]
 APIS.append({"api": "navigator.languages", "script": "https://www.googletagmanager.com/gtm.js?id=GTM-K7XQ2PL"})
+APIS += [{"api": api, "script": "https://www.clarity.ms/tag/xb4wsyn0y3"} for api in
+         ("intl.timeZone", "navigator.deviceMemory", "navigator.hardwareConcurrency")]
 
 CHROMIUM_GPU = "ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)"
 FIREFOX_GPU = "Intel(R) HD Graphics 400"

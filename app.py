@@ -61,7 +61,16 @@ st.caption("Ghost ID = the same value in visit A and visit B (two fresh Chromium
            "the only way to see a code a server builds itself; device details sent = this device's own "
            "screen size, time zone, languages or graphics card were found in what was sent.")
 
-# 4. Where the data comes from
+# 4. Which detail is it built from? (only after collect.py --vary and which_detail.py)
+if (OUTPUT / "which_detail.csv").exists():
+    detail = pd.read_csv(OUTPUT / "which_detail.csv")
+    if len(detail):
+        st.subheader("What is each ghost ID built from?")
+        st.dataframe(detail, hide_index=True, width="stretch")
+        st.caption("Two extra visits in the same Chromium, each with one detail changed: D another screen size, "
+                   "E another time zone. If the ID changes, it is built from that detail.")
+
+# 5. Where the data comes from
 requests = about["requests"]
 st.caption(f"Data: network logs of {about['chatbot']}, visit A {requests['A']} requests, "
            f"visit B {requests['B']}, visit C {requests['C']}. "

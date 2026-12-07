@@ -20,7 +20,8 @@ Deleting cookies is like throwing away a shop's loyalty card. This tool finds ou
    - in A, B and C otherwise = **setting** (the same for everyone)
    - anything else = **one-time ID** (changes every visit)
    - raw device details found in what was sent = **device details sent** (the ingredients of a ghost ID leaving)
-5. **Show** (`app.py`): a page with the answer, the counts and the table.
+5. **Which detail?** (`which_detail.py`, after `collect.py --all --vary`): two extra visits in the same Chromium, D with another screen size and E with another time zone. A ghost ID that changes in D is built from the screen size, one that changes in E from the time zone, one that stays from something else (graphics card, fonts, internet address).
+6. **Show** (`app.py`): a page with the answer, the counts, the table and, after `--vary`, what each ghost ID is built from.
 
 ## How to run it
 ### Quick look with sample data (in a Codespace)
@@ -38,7 +39,7 @@ The page opens on port 8501 (Ports tab, globe icon). The data is made up and the
 3. Open a terminal in that folder. On Windows: right-click the folder and choose Open in Terminal.
 4. Run `.\run.bat https://the-chatbot-address` on Windows, or `./run.sh https://the-chatbot-address` on Mac. To type your own message, add it in quotes after the address.
 
-The first time, it installs Chromium and Firefox. Then it opens three fresh browsers one after another (visits A, B and C), types a harmless test sentence in each, runs the backend and opens the result page. Stop the page with Ctrl+C in the terminal. If a site shows a robot check or a cookie screen, solve it or make your choice yourself in the window; the tool waits up to 3 minutes and never gets around a check.
+The first time, it installs Chromium and Firefox. Then it opens five fresh browsers one after another (visits A, B and C, plus D with another screen size and E with another time zone), types a harmless test sentence in each, runs the backend and opens the result page. Stop the page with Ctrl+C in the terminal. If a site shows a robot check or a cookie screen, solve it or make your choice yourself in the window; the tool waits up to 3 minutes and never gets around a check.
 
 To rebuild the fictional sample data:
 ```
@@ -61,6 +62,7 @@ Optional, stronger visit C: run `uv run python collect.py https://the-chatbot-ad
 Demo chatbot (`demo/demo_site.py`) with three made-up trackers: one builds a code in the browser from canvas, WebGL and screen and sends it; one sends only raw details and its server builds the code and gives it back in a cookie; one is harmless (a random code per visit and a fixed site key).
 - Before "came back" and "device details sent" existed, the tool found 1 of the 2 ghost IDs. The server-built one was invisible.
 - Now it finds both (where = sent and where = came back), sees screen size and time zone leaving, and calls the harmless codes one-time ID and setting. `test_demo.py` checks this on every test run.
+- With `--vary`, `which_detail.py` reports that both demo ghost IDs are built from screen size and time zone, which is how the demo trackers are written.
 
 Real run on chatgpt.com (Dec 7, my laptop, visible browsers): no ghost ID. All 148 cookie codes it gave back were different in every fresh window, its own deviceId was random each time, and my time zone was sent with my message. Its own scripts read 9 fingerprinting features (WebGL, screen, time zone, CPU cores, memory and more).
 
@@ -68,7 +70,8 @@ Real fingerprinting company (fingerprint.com/demo, Dec 7, Codespace): the page i
 
 ## Limits
 - One laptop has one internet address and one graphics card. An ID built only from those can survive the switch to Firefox; it then shows as "possible ghost ID" if the company fingerprints, or as "setting" if not.
-- "Possible ghost ID" is a hint, not proof: a fixed site key from a fingerprinting company gets the same label.
+- "Possible ghost ID" is a hint, not proof. Site keys in a script's address (like clarity.ms/tag/xb4wsyn0y3, a false alarm on Copilot) are now left out, but other fixed keys from a fingerprinting company can still get this label.
+- `--vary` changes only screen size and time zone. An ID built from other details (graphics card, fonts, internet address) shows as "neither", without saying which one.
 - IDs that are scrambled differently every time, or are only numbers, are not caught.
 - Raw details are only recognised when they are specific: screen size, a time zone like Europe/Berlin, a list of several languages, the graphics card name. CPU cores and memory are plain small numbers and are not searched for. Details sent encrypted (as commercial fingerprinting services do) are not seen; then only the ID that comes back can show it.
 - IDs the browser sends to the chatbot itself are not compared (its own session codes would flood the table); only its cookies and the device details sent to it are.

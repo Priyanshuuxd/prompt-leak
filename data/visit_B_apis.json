@@ -22,5 +22,17 @@
  {
   "api": "navigator.languages",
   "script": "https://www.googletagmanager.com/gtm.js?id=GTM-K7XQ2PL"
+ },
+ {
+  "api": "intl.timeZone",
+  "script": "https://www.clarity.ms/tag/xb4wsyn0y3"
+ },
+ {
+  "api": "navigator.deviceMemory",
+  "script": "https://www.clarity.ms/tag/xb4wsyn0y3"
+ },
+ {
+  "api": "navigator.hardwareConcurrency",
+  "script": "https://www.clarity.ms/tag/xb4wsyn0y3"
  }
 ]

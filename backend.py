@@ -62,12 +62,13 @@ def looks_like_an_id(token):
     return len(token) >= MIN_LENGTH and letters >= 2 and digits >= 1
 
 
-def texts_of(request):
+def texts_of(request, with_path=True):
     """Every part of a request that can carry an ID: address, headers, body."""
     url = request.get("url", "")
     parts = urlsplit(url)
     yield unquote(parts.query)
-    yield unquote(parts.path)
+    if with_path:
+        yield unquote(parts.path)
     for header in request.get("headers", []):
         if header.get("name", "").lower() not in SKIP_HEADERS:
             yield unquote(header.get("value") or "")
@@ -89,6 +90,12 @@ def texts_of_answer(response, cookies_only=False):
         yield (content.get("text") or "")[:MAX_ANSWER]
 
 
+def is_script(request, response):
+    """A script file: the codes in its address (like clarity.ms/tag/xb4wsyn0y3) are site keys, the same for everyone."""
+    kind = ((response.get("content") or {}).get("mimeType") or "").lower()
+    return "javascript" in kind or urlsplit(request.get("url", "")).path.endswith(".js")
+
+
 def entries_by_site(har):
     """(site, request, response) for every entry, robot-check companies left out."""
     for item in har.get("log", {}).get("entries", []):
@@ -106,7 +113,7 @@ def ids_by_site(har, own_sites):
         own = site in own_sites
         texts = {"came back": list(texts_of_answer(response, cookies_only=own))}
         if not own:
-            texts["sent"] = list(texts_of(request))
+            texts["sent"] = list(texts_of(request, with_path=not is_script(request, response)))
         for where, parts in texts.items():
             values = found.setdefault((site, where), set())
             for text in parts:
@@ -251,6 +258,7 @@ def main(argv=None):
     rows = compare(logs, own_sites, trackers, api_logs, devices)
 
     output.mkdir(parents=True, exist_ok=True)
+    (output / "which_detail.csv").unlink(missing_ok=True)  # belonged to an earlier run
     with (output / "result.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=COLUMNS)
         writer.writeheader()
