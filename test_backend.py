@@ -59,6 +59,10 @@ class SampleVisits(unittest.TestCase):
     def test_the_chatbots_own_addresses_are_never_listed(self):
         self.assertFalse([row for row in self.rows if row["site"] == "chat.example"])
 
+    def test_robot_check_companies_are_never_listed(self):
+        # Real run on chatgpt.com, Dec 7: a Cloudflare check shown only to Chromium looked like 3 ghost IDs.
+        self.assertFalse([row for row in self.rows if row["site"] == "cloudflare.com"])
+
     def test_short_or_plain_values_are_not_counted(self):
         values = {row["value"] for row in self.rows}
         for plain in ("pageview", "3829471", "1920x1080", "collect"):

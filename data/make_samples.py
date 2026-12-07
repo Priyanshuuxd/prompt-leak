@@ -13,7 +13,7 @@ def entry(url, method="GET", headers=None, body=None):
     return {"request": request}
 
 
-def har(fp, dc, session, ref):
+def har(fp, dc, session, ref, robot_check=False):
     entries = [
         entry(f"https://chat.example/c/{session}"),
         entry(f"https://api.chat.example/send?session={session}", "POST", body='{"text":"hello"}'),
@@ -24,6 +24,8 @@ def har(fp, dc, session, ref):
         entry(f"https://stats.g.doubleclick.net/g/collect?cid={dc}&tid=G-CHATEX1"),
         entry("https://in.hotjar.com/api/v2/client/sites/3829471/visit-data", "POST", body=json.dumps({"r_value": ref})),
     ]
+    if robot_check:  # a Cloudflare bot check, shown to Chromium only, as on chatgpt.com on Dec 7
+        entries.append(entry("https://challenges.cloudflare.com/turnstile/v0/api.js?sitekey=0x4AAAAAAADnPIDROrmt1Wwj"))
     return {"log": {"version": "1.2", "creator": {"name": "fictional sample"}, "entries": entries}}
 
 
@@ -38,6 +40,6 @@ VISITS = {
     "C": ("Qz81LmNb07TyXc5V", "Kp04XnWq73DfHs9j", "s2Lm8Qz5Rx3Vn7Kc", "r4Nd0mV1s1tCCCC3"),
 }
 for name, values in VISITS.items():
-    (HERE / f"visit_{name}.har").write_text(json.dumps(har(*values), indent=1), encoding="utf-8")
+    (HERE / f"visit_{name}.har").write_text(json.dumps(har(*values, robot_check=name != "C"), indent=1), encoding="utf-8")
     (HERE / f"visit_{name}_apis.json").write_text(json.dumps(APIS, indent=1), encoding="utf-8")
 print("Wrote the sample visits A, B and C.")
