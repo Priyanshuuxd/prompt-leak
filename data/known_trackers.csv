@@ -1,0 +1,19 @@
+domain,company,category
+doubleclick.net,Google,advertising
+googlesyndication.com,Google,advertising
+googletagmanager.com,Google,tag manager
+google-analytics.com,Google,analytics
+facebook.net,Meta,advertising
+facebook.com,Meta,advertising
+criteo.com,Criteo,advertising
+adnxs.com,Microsoft (Xandr),advertising
+amazon-adsystem.com,Amazon,advertising
+hotjar.com,Hotjar,analytics
+clarity.ms,Microsoft,analytics
+segment.io,Twilio Segment,analytics
+mixpanel.com,Mixpanel,analytics
+intercom.io,Intercom,customer messaging
+sentry.io,Sentry,error tracking
+cookielaw.org,OneTrust,consent management
+fingerprint.com,Fingerprint,device fingerprinting
+fpjs.io,Fingerprint,device fingerprinting
