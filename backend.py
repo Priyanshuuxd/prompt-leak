@@ -25,6 +25,8 @@ FINGERPRINTER = 3  # a company whose scripts use this many fingerprinting featur
 SKIP_HEADERS = {"user-agent", "accept", "accept-language", "accept-encoding", "host",
                 "content-type", "content-length", "origin", "connection"}
 TOKEN = re.compile(r"[A-Za-z0-9_\-]+")
+# Bot-check companies: their codes show up only when a visit is challenged, which is not tracking.
+ROBOT_CHECK_SITES = {"cloudflare.com", "hcaptcha.com", "arkoselabs.com"}
 
 
 def site_of(host):
@@ -63,7 +65,7 @@ def ids_by_site(har, own_sites):
     for item in har.get("log", {}).get("entries", []):
         request = item.get("request", {})
         host = urlsplit(request.get("url", "")).hostname
-        if not host or site_of(host) in own_sites:
+        if not host or site_of(host) in own_sites or site_of(host) in ROBOT_CHECK_SITES:
             continue
         values = found.setdefault(site_of(host), set())
         for text in texts_of(request):
