@@ -15,7 +15,7 @@ def entry(url, method="GET", headers=None, body=None, answer=None, answer_header
     return {"request": request, "response": response}
 
 
-def har(fp, dc, session, ref, visitor, request_id, device_cookie, gpu, robot_check=False):
+def har(fp, dc, session, ref, visitor, request_id, device_cookie, gpu, bundle, robot_check=False):
     entries = [
         entry(f"https://chat.example/c/{session}"),
         entry(f"https://api.chat.example/send?session={session}", "POST", body=json.dumps({"text": "hello", "gpu": gpu}),
@@ -32,7 +32,21 @@ def har(fp, dc, session, ref, visitor, request_id, device_cookie, gpu, robot_che
               answer=json.dumps({"visitorId": visitor}),
               answer_headers={"Set-Cookie": f"vid={visitor}; Path=/", "X-Request-Id": request_id}),
         # A site key in a script's address, the same for every visitor (Microsoft Clarity on Copilot, Dec 7).
-        entry("https://www.clarity.ms/tag/xb4wsyn0y3", answer="/* clarity */", answer_type="application/javascript"),
+        entry("https://www.clarity.ms/tag/xb4wsyn0y3", answer="/* clarity */", answer_type="application/javascript",
+              answer_headers={"X-File-Id": "96f935fc-c01e-0066-480d-8561fb000000"}),
+        # Chromium and Firefox get different script files; their names leak into other requests (Copilot, Dec 7).
+        entry(f"https://res.cdn.office.net/bundles/{bundle}.js", answer="/* app */", answer_type="application/javascript"),
+        entry("https://res.cdn.office.net/bundles/chunk.css", headers={"Referer": f"https://res.cdn.office.net/bundles/{bundle}.js"}),
+        # A file name inside an answer (Google sign-in config, loaded by Chromium only; Perplexity, Dec 7).
+        entry("https://accounts.google.com/gsi/fedcm/config", answer='{"icons": [{"url": "https://accounts.google.com/gsi-static/google-logo_40.png"}]}')
+        if "UHD" in gpu else entry("https://accounts.google.com/gsi/status"),
+        # A cached JSON answer: the CDN served the same copy, trace ID included, to both Chromium windows (Perplexity, Dec 7).
+        entry("https://fscdn.eppo-example.test/api/flag-config/v1/config", answer='{"flags": {}}',
+              answer_headers={"X-Cloud-Trace-Context": "fb5ab6adc96bd8fa3d346394" if "UHD" in gpu else "a7c3e19bd2f04c5e8b1d9f20",
+                              "Age": "41", "X-Cache-Hits": "56"}),
+        # A cached image: the CDN gives everyone the same copy, request ID included (Copilot, Dec 7).
+        entry(f"https://res.cdn.office.net/images/{'logo' if 'Intel(R) UHD' in gpu else 'logo-ff'}.png", answer_type="image/png",
+              answer_headers={"X-Ms-Request-Id": "1c36fd91-501e-003e-48ba-4e68e8000000" if "UHD" in gpu else "d418f056-701e-0016-34ee-4e0940000000"}),
     ]
     if robot_check:  # a Cloudflare bot check, shown to Chromium only, as on chatgpt.com on Dec 7
         entries.append(entry("https://challenges.cloudflare.com/turnstile/v0/api.js?sitekey=0x4AAAAAAADnPIDROrmt1Wwj"))
@@ -50,16 +64,16 @@ CHROMIUM_GPU = "ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0
 FIREFOX_GPU = "Intel(R) HD Graphics 400"
 VISITS = {
     "A": ("gh7Kq2ZpW9xLm4Rt", "a91Fx03KdLq7ZmPw", "s1Tq9Vx2Lw8Kp0Za", "r4Nd0mV1s1tAAAA1",
-          "vX3kP9mQ2rT7wZ5n", "req7Aa1Bb2Cc3Dd4", "dEv1Ce7Kq2Zp9Lm4", CHROMIUM_GPU),
+          "vX3kP9mQ2rT7wZ5n", "req7Aa1Bb2Cc3Dd4", "dEv1Ce7Kq2Zp9Lm4", CHROMIUM_GPU, "unauth-faq-48dfb92981"),
     "B": ("gh7Kq2ZpW9xLm4Rt", "Zq52LmPx81BvRt0c", "s7Hc3Pq6Yt1Wm9Bd", "r4Nd0mV1s1tBBBB2",
-          "vX3kP9mQ2rT7wZ5n", "req8Ee5Ff6Gg7Hh8", "dEv1Ce7Kq2Zp9Lm4", CHROMIUM_GPU),
+          "vX3kP9mQ2rT7wZ5n", "req8Ee5Ff6Gg7Hh8", "dEv1Ce7Kq2Zp9Lm4", CHROMIUM_GPU, "unauth-faq-48dfb92981"),
     "C": ("Qz81LmNb07TyXc5V", "Kp04XnWq73DfHs9j", "s2Lm8Qz5Rx3Vn7Kc", "r4Nd0mV1s1tCCCC3",
-          "vB8nL4cH6jD1sF0g", "req9Ii9Jj0Kk1Ll2", "dEv2Xy5Wq8Rt1Uo3", FIREFOX_GPU),
+          "vB8nL4cH6jD1sF0g", "req9Ii9Jj0Kk1Ll2", "dEv2Xy5Wq8Rt1Uo3", FIREFOX_GPU, "unauth-faq-7c2e10ab33"),
 }
 for name, values in VISITS.items():
     (HERE / f"visit_{name}.har").write_text(json.dumps(har(*values, robot_check=name != "C"), indent=1), encoding="utf-8")
     (HERE / f"visit_{name}_apis.json").write_text(json.dumps(APIS, indent=1), encoding="utf-8")
     # What the browser itself reported about the device in this visit (saved by collect.py).
-    device = {"screen": "1920x1080", "timeZone": "Europe/Berlin", "languages": "de-DE,de,en-US,en", "gpu": values[-1]}
+    device = {"screen": "1920x1080", "timeZone": "Europe/Berlin", "languages": "de-DE,de,en-US,en", "gpu": values[-2]}
     (HERE / f"visit_{name}_device.json").write_text(json.dumps(device, indent=1), encoding="utf-8")
 print("Wrote the sample visits A, B and C.")

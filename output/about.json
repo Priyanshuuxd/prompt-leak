@@ -2,9 +2,9 @@
   "chatbot": "chat.example",
   "sample": true,
   "requests": {
-    "A": 11,
-    "B": 11,
-    "C": 10
+    "A": 16,
+    "B": 16,
+    "C": 15
   },
   "ghost_sites": [
     "adnet-example.test",

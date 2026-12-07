@@ -59,6 +59,22 @@ class SampleVisits(unittest.TestCase):
         # Real run on Copilot, Dec 7: Clarity's tag xb4wsyn0y3 was flagged, but it is the same for every visitor.
         self.assertNotIn("xb4wsyn0y3", {row["value"] for row in self.rows if "ghost" in row["verdict"]})
 
+    def test_script_file_names_are_not_ghost_ids(self):
+        # Real run on Copilot, Dec 7: Chromium got unauth-...-48dfb92981.js, Firefox another file, so its name looked like a ghost ID.
+        values = {row["value"] for row in self.rows}
+        self.assertFalse({"unauth-faq-48dfb92981", "unauth-faq-7c2e10ab33"} & values)
+
+    def test_file_names_inside_any_text_are_not_ids(self):
+        self.assertNotIn("google-logo_40", {row["value"] for row in self.rows})
+
+    def test_headers_of_static_files_describe_the_file_not_the_visitor(self):
+        # Copilot and Perplexity, Dec 7: a script's file ID, a CDN-cached image's request ID and a cached answer's
+        # trace ID were the same in both Chromium windows. Answers from a cache only count for their cookies.
+        values = {row["value"] for row in self.rows}
+        for value in ("96f935fc-c01e-0066-480d-8561fb000000", "1c36fd91-501e-003e-48ba-4e68e8000000",
+                      "fb5ab6adc96bd8fa3d346394"):
+            self.assertNotIn(value, values)
+
     def test_fingerprinting_features_are_counted_per_company(self):
         counts = {row["site"]: row["fingerprint_features"] for row in self.rows}
         self.assertEqual(counts["adnet-example.test"], "5")

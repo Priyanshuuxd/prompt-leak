@@ -33,6 +33,8 @@ FINGERPRINTER = 3  # a company whose scripts use this many fingerprinting featur
 SKIP_HEADERS = {"user-agent", "accept", "accept-language", "accept-encoding", "host",
                 "content-type", "content-length", "origin", "connection"}
 TOKEN = re.compile(r"[A-Za-z0-9_\-]+")
+# A file name like google-logo_40.png or app-48dfb92981.js inside any text: it names a file, not a visitor.
+FILE_NAME = re.compile(r"[A-Za-z0-9_\-]+\.(?:js|css|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|map|json)\b", re.IGNORECASE)
 # Answer headers that say nothing about the visitor.
 SKIP_ANSWER_HEADERS = {"date", "etag", "last-modified", "expires", "cache-control", "content-type",
                        "content-length", "content-encoding", "server", "vary", "age", "connection",
@@ -90,10 +92,33 @@ def texts_of_answer(response, cookies_only=False):
         yield (content.get("text") or "")[:MAX_ANSWER]
 
 
+STATIC_TYPES = ("javascript", "text/css", "image/", "font/", "video/", "audio/")
+STATIC_ENDINGS = (".js", ".css", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".ico", ".woff", ".woff2", ".ttf")
+
+
 def is_script(request, response):
     """A script file: the codes in its address (like clarity.ms/tag/xb4wsyn0y3) are site keys, the same for everyone."""
     kind = ((response.get("content") or {}).get("mimeType") or "").lower()
     return "javascript" in kind or urlsplit(request.get("url", "")).path.endswith(".js")
+
+
+def is_static(request, response):
+    """A script, style, image, font or media file. Its headers describe the file (a CDN gives everyone
+    the same cached copy, request ID included), so only the cookies it sets can be about the visitor."""
+    kind = ((response.get("content") or {}).get("mimeType") or "").lower()
+    path = urlsplit(request.get("url", "")).path.lower()
+    return any(t in kind for t in STATIC_TYPES) or path.endswith(STATIC_ENDINGS)
+
+
+def from_cache(response):
+    """Served from a cache: everyone who asked in the same minutes got this very copy, IDs in its headers included."""
+    for header in response.get("headers", []):
+        name, value = header.get("name", "").lower(), (header.get("value") or "").strip().lower()
+        if (name == "age" or name.endswith("hits")) and value.isdigit() and int(value) > 0:
+            return True
+        if "cache" in name and "hit" in value:
+            return True
+    return False
 
 
 def entries_by_site(har):
@@ -105,19 +130,32 @@ def entries_by_site(har):
             yield site_of(host), request, item.get("response") or {}
 
 
+def file_names(har):
+    """Every ID-like piece of a script or style file's name: the browser engine decides which file it gets,
+    and the name then shows up in other requests too (as the Referer, for example)."""
+    names = set()
+    for _, request, response in entries_by_site(har):
+        if is_script(request, response) or urlsplit(request.get("url", "")).path.endswith(".css"):
+            names.update(TOKEN.findall(unquote(urlsplit(request.get("url", "")).path)))
+    return names
+
+
 def ids_by_site(har, own_sites):
     """{(site, where): set of ID-like values} in one log.
-    Sent: only to outside sites. Came back: from outside sites, and cookies set by the chatbot itself."""
+    Sent: only to outside sites. Came back: from outside sites, and cookies set by the chatbot itself.
+    Script and style file names are left out, and so are the headers of static files (only their cookies count)."""
     found = {}
+    skip = file_names(har)
     for site, request, response in entries_by_site(har):
         own = site in own_sites
-        texts = {"came back": list(texts_of_answer(response, cookies_only=own))}
+        texts = {"came back": list(texts_of_answer(response, cookies_only=own or is_static(request, response) or from_cache(response)))}
         if not own:
             texts["sent"] = list(texts_of(request, with_path=not is_script(request, response)))
         for where, parts in texts.items():
             values = found.setdefault((site, where), set())
             for text in parts:
-                values.update(token for token in TOKEN.findall(text) if looks_like_an_id(token))
+                text = FILE_NAME.sub(" ", text)
+                values.update(token for token in TOKEN.findall(text) if looks_like_an_id(token) and token not in skip)
     return found
 
 
