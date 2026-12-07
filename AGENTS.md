@@ -30,8 +30,14 @@ how to direct an agent, not to become a programmer.
 
 ## What this project is about
 
-Prompt leak detector: do AI chatbots send what I type to advertising and tracking companies, and does rejecting cookies change that? See README.md for the question, input, output and check.
+Ghost ID detector: does an AI chatbot page let outside companies recognise my device after I clear my cookies? See README.md for the question, input, output and check.
 
-- backend.py reads the sample in data/ and writes output/result.csv (columns site, after_accept, after_reject). The tests in test_backend.py check this part.
-- frontend.py reads only output/result.csv and writes output/report.html.
-- For now we use made-up sample data only (data/sample_requests.csv). No data collection yet.
+- backend.py reads three network logs (visits A, B, C) and writes output/result.csv and output/about.json. test_backend.py checks this part.
+- app.py is the user interface (Streamlit). It only reads output/result.csv and output/about.json and computes nothing.
+- collect.py saves a network log from a fresh browser with Playwright. It must stop on any robot check and never try to get around it.
+- The sample logs in data/ are fictional. Real logs go in data/real/, which is never committed.
+
+## Rules
+- We use uv. Packages are added with "uv add", never pip.
+- Never change backend.py or the tests when working on app.py.
+- Never change a test to make it pass.

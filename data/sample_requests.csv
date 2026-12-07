@@ -1,6 +1,0 @@
-cookie_choice,url,body
-accept,https://chat.mistral.ai/api/trpc/event.sendEventToDatalake?batch=1,"{""text"":""best tea for a cold evening zebra7731quartz""}"
-accept,https://stats.g.doubleclick.net/g/collect?dt=best%20tea%20zebra7731quartz,
-accept,https://in.hotjar.com/api/v2/client/ws,"{""input"":""zebra7731quartz""}"
-reject,https://in.hotjar.com/api/v2/client/ws,"{""input"":""zebra7731quartz""}"
-reject,https://www.googletagmanager.com/gtm.js?id=GTM-EXAMPLE,
