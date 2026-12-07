@@ -19,7 +19,10 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 REAL = Path(__file__).parent / "data" / "real"
-ROBOT_CHECK_WORDS = ("captcha", "are you a robot", "verify you are human", "i'm not a robot")
+ROBOT_CHECK_WORDS = ("captcha", "are you a robot", "verify you are human", "i'm not a robot",
+                     "just a moment", "checking your browser")
+# Robot checks often run in a hidden frame, so their words never show on the page itself.
+ROBOT_CHECK_FRAMES = ("challenges.cloudflare.com", "hcaptcha.com", "google.com/recaptcha", "arkoselabs.com")
 BROWSER_OF = {"A": "chromium", "B": "chromium", "C": "firefox"}
 
 # Runs in every page and frame before the site's own scripts. It only watches: each wrapped
@@ -88,8 +91,9 @@ def visit(url, name, message, wait, headless, engine=None):
         page = context.new_page()
         page.goto(url, wait_until="domcontentloaded")
         time.sleep(wait)
-        text = page.inner_text("body").lower()
-        if any(word in text for word in ROBOT_CHECK_WORDS):
+        text = (page.title() + " " + page.inner_text("body")).lower()
+        frames = " ".join(frame.url for frame in page.frames).lower()
+        if any(word in text for word in ROBOT_CHECK_WORDS) or any(f in frames for f in ROBOT_CHECK_FRAMES):
             context.close()
             browser.close()
             print(f"Visit {name}: the page shows a robot check. Stopped. Collect this visit by hand.")
