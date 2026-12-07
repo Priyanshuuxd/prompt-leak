@@ -1,0 +1,12 @@
+{
+  "chatbot": "chat.example",
+  "sample": true,
+  "requests": {
+    "A": 7,
+    "B": 7,
+    "C": 7
+  },
+  "ghost_sites": [
+    "adnet-example.test"
+  ]
+}
