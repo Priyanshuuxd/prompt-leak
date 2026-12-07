@@ -32,10 +32,10 @@ how to direct an agent, not to become a programmer.
 
 Ghost ID detector: does an AI chatbot page let outside companies recognise my device after I clear my cookies? See README.md for the question, input, output and check.
 
-- backend.py reads three network logs (visits A, B, C) and writes output/result.csv and output/about.json. test_backend.py checks this part.
+- backend.py reads three network logs (visits A, B, C) and, if present, the fingerprinting-feature lists beside them, and writes output/result.csv and output/about.json. test_backend.py checks this part.
 - app.py is the user interface (Streamlit). It only reads output/result.csv and output/about.json and computes nothing.
-- collect.py saves a network log from a fresh browser with Playwright. It must stop on any robot check and never try to get around it.
-- The sample logs in data/ are fictional. Real logs go in data/real/, which is never committed.
+- collect.py makes visits A and B (Chromium) and C (Firefox) with Playwright on one laptop and watches which scripts use fingerprinting features. It only watches, must stop on any robot check and never try to get around it.
+- The sample logs in data/ are fictional and made by data/make_samples.py. Real logs go in data/real/, which is never committed.
 
 ## Rules
 - We use uv. Packages are added with "uv add", never pip.

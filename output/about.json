@@ -2,11 +2,13 @@
   "chatbot": "chat.example",
   "sample": true,
   "requests": {
-    "A": 7,
-    "B": 7,
-    "C": 7
+    "A": 8,
+    "B": 8,
+    "C": 8
   },
   "ghost_sites": [
     "adnet-example.test"
-  ]
+  ],
+  "possible_ghost_sites": [],
+  "feature_logs": false
 }

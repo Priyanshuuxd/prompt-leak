@@ -1,11 +1,12 @@
-site,company,category,value,in_A,in_B,in_C,verdict
-adnet-example.test,Unknown,unknown,gh7Kq2ZpW9xLm4Rt,yes,yes,no,ghost ID
-adnet-example.test,Unknown,unknown,Qz81LmNb07TyXc5V,no,no,yes,one-time ID
-doubleclick.net,Google,advertising,Kp04XnWq73DfHs9j,no,no,yes,one-time ID
-doubleclick.net,Google,advertising,Zq52LmPx81BvRt0c,no,yes,no,one-time ID
-doubleclick.net,Google,advertising,a91Fx03KdLq7ZmPw,yes,no,no,one-time ID
-hotjar.com,Hotjar,analytics,r4Nd0mV1s1tAAAA1,yes,no,no,one-time ID
-hotjar.com,Hotjar,analytics,r4Nd0mV1s1tBBBB2,no,yes,no,one-time ID
-hotjar.com,Hotjar,analytics,r4Nd0mV1s1tCCCC3,no,no,yes,one-time ID
-doubleclick.net,Google,advertising,G-CHATEX1,yes,yes,yes,setting
-googletagmanager.com,Google,tag manager,GTM-K7XQ2PL,yes,yes,yes,setting
+site,company,category,value,in_A,in_B,in_C,fingerprint_features,verdict
+adnet-example.test,Unknown,unknown,gh7Kq2ZpW9xLm4Rt,yes,yes,no,0,ghost ID
+adnet-example.test,Unknown,unknown,Qz81LmNb07TyXc5V,no,no,yes,0,one-time ID
+doubleclick.net,Google,advertising,Kp04XnWq73DfHs9j,no,no,yes,0,one-time ID
+doubleclick.net,Google,advertising,Zq52LmPx81BvRt0c,no,yes,no,0,one-time ID
+doubleclick.net,Google,advertising,a91Fx03KdLq7ZmPw,yes,no,no,0,one-time ID
+hotjar.com,Hotjar,analytics,r4Nd0mV1s1tAAAA1,yes,no,no,0,one-time ID
+hotjar.com,Hotjar,analytics,r4Nd0mV1s1tBBBB2,no,yes,no,0,one-time ID
+hotjar.com,Hotjar,analytics,r4Nd0mV1s1tCCCC3,no,no,yes,0,one-time ID
+adnet-example.test,Unknown,unknown,Hw8Ks2Lp0Qn4Zt6X,yes,yes,yes,0,setting
+doubleclick.net,Google,advertising,G-CHATEX1,yes,yes,yes,0,setting
+googletagmanager.com,Google,tag manager,GTM-K7XQ2PL,yes,yes,yes,0,setting
