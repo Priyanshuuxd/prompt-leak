@@ -1,7 +1,9 @@
 import csv
 import json
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -31,7 +33,7 @@ class SampleVisits(unittest.TestCase):
 
     def test_result_has_the_columns_from_the_readme(self):
         self.assertEqual(self.columns, ["site", "company", "category", "value",
-                                        "in_A", "in_B", "in_C", "verdict"])
+                                        "in_A", "in_B", "in_C", "fingerprint_features", "verdict"])
 
     def test_same_in_A_and_B_but_different_on_C_is_a_ghost_id(self):
         # The check from my README: this value comes back after a fresh private window.
@@ -42,6 +44,17 @@ class SampleVisits(unittest.TestCase):
 
     def test_a_value_that_is_the_same_everywhere_is_a_setting(self):
         self.assertEqual(self.verdict("G-CHATEX1"), "setting")
+
+    def test_same_everywhere_from_a_fingerprinting_script_is_a_possible_ghost_id(self):
+        # One laptop: a device ID can survive even the switch to Firefox in visit C.
+        # It is only flagged because the same company's script used 3 or more fingerprinting features.
+        self.assertEqual(self.verdict("Hw8Ks2Lp0Qn4Zt6X"), "possible ghost ID")
+
+    def test_fingerprinting_features_are_counted_per_company(self):
+        counts = {row["site"]: row["fingerprint_features"] for row in self.rows}
+        self.assertEqual(counts["adnet-example.test"], "5")
+        self.assertEqual(counts["googletagmanager.com"], "1")
+        self.assertEqual(counts["hotjar.com"], "0")
 
     def test_the_chatbots_own_addresses_are_never_listed(self):
         self.assertFalse([row for row in self.rows if row["site"] == "chat.example"])
@@ -55,6 +68,20 @@ class SampleVisits(unittest.TestCase):
         about = json.loads((PROJECT_FOLDER / "output" / "about.json").read_text())
         self.assertTrue(about["sample"])
         self.assertEqual(about["ghost_sites"], ["adnet-example.test"])
+
+
+class WithoutFeatureLogs(unittest.TestCase):
+    def test_logs_saved_by_hand_without_feature_lists_still_work(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in "ABC":
+                shutil.copy(PROJECT_FOLDER / "data" / f"visit_{name}.har", Path(folder) / f"visit_{name}.har")
+            paths = [arg for name in "abc" for arg in (f"--{name}", str(Path(folder) / f"visit_{name.upper()}.har"))]
+            result = run(*paths)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        with RESULT.open(encoding="utf-8", newline="") as file:
+            rows = {row["value"]: row for row in csv.DictReader(file)}
+        self.assertEqual(rows["gh7Kq2ZpW9xLm4Rt"]["verdict"], "ghost ID")
+        self.assertEqual(rows["Hw8Ks2Lp0Qn4Zt6X"]["verdict"], "setting")
 
 
 class Errors(unittest.TestCase):
