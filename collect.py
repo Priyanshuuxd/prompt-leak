@@ -101,6 +101,15 @@ def wait_for_person(page, name, minutes=3):
     return False
 
 
+def can_click(box):
+    """True if the chat box is there and nothing (like a cookie screen) covers it."""
+    try:
+        box.click(timeout=2000, trial=True)
+        return True
+    except Exception:
+        return False
+
+
 def visit(url, name, message, wait, headless, engine=None, wait_for_me=False):
     REAL.mkdir(parents=True, exist_ok=True)
     har_path = REAL / f"visit_{name}.har"
@@ -124,11 +133,19 @@ def visit(url, name, message, wait, headless, engine=None, wait_for_me=False):
         time.sleep(wait if wait_for_me else 0)
         if message:
             box = page.locator("textarea, [contenteditable=true]").first
-            if box.count():
-                box.click()
+            if wait_for_me and not headless and not can_click(box):
+                print(f"Visit {name}: I can't reach the chat box. If the page shows a cookie choice or a pop-up, "
+                      "choose yourself in the browser window. Waiting up to 3 minutes...")
+                deadline = time.time() + 180
+                while time.time() < deadline and not can_click(box):
+                    time.sleep(2)
+            try:
+                box.click(timeout=10000)
                 box.type(message, delay=40)
                 page.keyboard.press("Enter")
                 time.sleep(wait)
+            except Exception:
+                print(f"Visit {name}: could not type into the chat box. Saving what was recorded so far.")
         context.close()  # this writes the HAR file
         browser.close()
     apis_path.write_text(json.dumps(calls, indent=1), encoding="utf-8")
