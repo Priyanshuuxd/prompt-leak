@@ -59,6 +59,8 @@ uv run python backend.py --site chat.localhost --a data/real/visit_A.har --b dat
 Optional, stronger visit C: run `uv run python collect.py https://the-chatbot-address --visit C --headless` on a different computer (for example this repository's Codespace) and copy `data/real/visit_C.har` and `visit_C_apis.json` here.
 
 ## Tested
+Every real run, with the false alarms found and fixed on the way, is in [RUNS.md](RUNS.md).
+
 Demo chatbot (`demo/demo_site.py`) with three made-up trackers: one builds a code in the browser from canvas, WebGL and screen and sends it; one sends only raw details and its server builds the code and gives it back in a cookie; one is harmless (a random code per visit and a fixed site key).
 - Before "came back" and "device details sent" existed, the tool found 1 of the 2 ghost IDs. The server-built one was invisible.
 - Now it finds both (where = sent and where = came back), sees screen size and time zone leaving, and calls the harmless codes one-time ID and setting. `test_demo.py` checks this on every test run.
@@ -73,6 +75,7 @@ Real fingerprinting company (fingerprint.com/demo, Dec 7, Codespace): the page i
 - "Possible ghost ID" is a hint, not proof. Site keys in a script's address (like clarity.ms/tag/xb4wsyn0y3, a false alarm on Copilot) are now left out, but other fixed keys from a fingerprinting company can still get this label.
 - `--vary` changes only screen size and time zone. An ID built from other details (graphics card, fonts, internet address) shows as "neither", without saying which one.
 - IDs that are scrambled differently every time, or are only numbers, are not caught.
+- To avoid false alarms found on real sites, file names (scripts, styles, images), the headers of static files and answers served from a cache do not count; only the cookies they set do. An ID hidden in one of those places would be missed.
 - Raw details are only recognised when they are specific: screen size, a time zone like Europe/Berlin, a list of several languages, the graphics card name. CPU cores and memory are plain small numbers and are not searched for. Details sent encrypted (as commercial fingerprinting services do) are not seen; then only the ID that comes back can show it.
 - IDs the browser sends to the chatbot itself are not compared (its own session codes would flood the table); only its cookies and the device details sent to it are.
 - Fingerprinting features used before the page's scripts can be watched, or inside some sandboxed frames, can be missed.
