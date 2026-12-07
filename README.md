@@ -64,6 +64,8 @@ Demo chatbot (`demo/demo_site.py`) with three made-up trackers: one builds a cod
 
 Real run on chatgpt.com (Dec 7, my laptop, visible browsers): no ghost ID. All 148 cookie codes it gave back were different in every fresh window, its own deviceId was random each time, and my time zone was sent with my message. Its own scripts read 9 fingerprinting features (WebGL, screen, time zone, CPU cores, memory and more).
 
+Real fingerprinting company (fingerprint.com/demo, Dec 7, Codespace): the page itself showed the same visitor ID in both fresh Chromium windows (jA5kRtZe6Ta0beHeMvV0) and a different one in Firefox, so a real ghost ID exists there. The tool flagged fingerprint.com as "possible ghost ID" with 12 fingerprinting features, the most of any site so far, with codes that were sent and came back the same in every visit. But the visitor ID itself never appeared readable in the Chromium logs or in browser storage: it travels encrypted and only exists inside the page. So the tool catches the company and its stable codes, not the exact ID of a commercial service.
+
 ## Limits
 - One laptop has one internet address and one graphics card. An ID built only from those can survive the switch to Firefox; it then shows as "possible ghost ID" if the company fingerprints, or as "setting" if not.
 - "Possible ghost ID" is a hint, not proof: a fixed site key from a fingerprinting company gets the same label.
