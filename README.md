@@ -18,11 +18,25 @@ Deleting cookies is like throwing away a shop's loyalty card. This tool finds ou
    - anything else = **one-time ID** (changes every visit)
 5. **Show** (`app.py`): a page with the answer, the counts and the table.
 
-## Run it
-Fully automatic, one laptop: `run.bat https://the-chatbot-address` on Windows, `./run.sh https://the-chatbot-address` on Mac.
-It installs the browsers once, makes visits A, B and C, runs the backend and opens the page.
+## How to run it
+### Quick look with sample data (in a Codespace)
+Open this repository in a Codespace (Code, Codespaces, Create codespace), then type in the terminal:
+```
+uv run python backend.py
+uv run python -m unittest -v
+uv run streamlit run app.py
+```
+The page opens on port 8501 (Ports tab, globe icon). The data is made up and the page says so.
 
-Sample data only (fictional, `chat.example` is not a real chatbot):
+### A real chatbot, fully automatic, on one laptop
+1. Install uv once. Windows, in PowerShell: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`. Mac, in Terminal: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Then close the window and open a new one.
+2. Download this repository: Code, Download ZIP, and unzip it.
+3. Open a terminal in that folder. On Windows: right-click the folder and choose Open in Terminal.
+4. Run `.\run.bat https://the-chatbot-address` on Windows, or `./run.sh https://the-chatbot-address` on Mac.
+
+The first time, it installs Chromium and Firefox. Then it opens three fresh browsers one after another (visits A, B and C), types a harmless test sentence in each, runs the backend and opens the result page. Stop the page with Ctrl+C in the terminal. If a site shows a robot check, the run stops: try another chatbot.
+
+To rebuild the fictional sample data:
 ```
 uv run python data/make_samples.py
 uv run python backend.py
