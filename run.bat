@@ -8,7 +8,7 @@ if "%~1"=="" (
   goto :eof
 )
 uv run playwright install chromium firefox
-uv run python collect.py %1 --all || goto :eof
+uv run python collect.py %1 --all --wait-for-me || goto :eof
 for /f "tokens=2 delims=/" %%h in ("%~1") do set SITE=%%h
 uv run python backend.py --site %SITE% --a data\real\visit_A.har --b data\real\visit_B.har --c data\real\visit_C.har
 uv run streamlit run app.py

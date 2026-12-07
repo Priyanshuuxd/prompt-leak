@@ -7,7 +7,7 @@ if [ -z "$1" ]; then
   exec uv run streamlit run app.py
 fi
 uv run playwright install chromium firefox
-uv run python collect.py "$1" --all
+uv run python collect.py "$1" --all --wait-for-me
 SITE=$(echo "$1" | awk -F/ '{print $3}')
 uv run python backend.py --site "$SITE" --a data/real/visit_A.har --b data/real/visit_B.har --c data/real/visit_C.har
 exec uv run streamlit run app.py

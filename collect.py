@@ -8,7 +8,8 @@ For every visit it saves the network log (data/real/visit_X.har) and which scrip
 browser features that are typical for fingerprinting (data/real/visit_X_apis.json).
 The idea of watching these features comes from DuckDuckGo's Tracker Radar Collector and OpenWPM.
 
-If a page asks "are you a robot?", the script stops and tells you. It never tries to get around it.
+If a page asks "are you a robot?", the script never tries to get around it. With a visible
+browser and --wait-for-me, it pauses so that you can solve the check yourself; otherwise it stops.
 """
 import argparse
 import json
@@ -77,7 +78,30 @@ WATCH_FINGERPRINT_APIS = """
 """
 
 
-def visit(url, name, message, wait, headless, engine=None):
+def robot_check(page):
+    """True while the page shows a robot check, on the page itself or in a hidden frame."""
+    try:
+        text = (page.title() + " " + page.inner_text("body")).lower()
+    except Exception:  # the page is navigating, e.g. right after a check was solved
+        return True
+    frames = " ".join(frame.url for frame in page.frames).lower()
+    return any(word in text for word in ROBOT_CHECK_WORDS) or any(f in frames for f in ROBOT_CHECK_FRAMES)
+
+
+def wait_for_person(page, name, minutes=3):
+    """Pause until the person has solved the robot check in the visible window."""
+    print(f"Visit {name}: a robot check is showing. Please solve it yourself in the browser window. "
+          f"Waiting up to {minutes} minutes...")
+    deadline = time.time() + minutes * 60
+    while time.time() < deadline:
+        time.sleep(2)
+        if not robot_check(page):
+            print(f"Visit {name}: check solved, going on.")
+            return True
+    return False
+
+
+def visit(url, name, message, wait, headless, engine=None, wait_for_me=False):
     REAL.mkdir(parents=True, exist_ok=True)
     har_path = REAL / f"visit_{name}.har"
     apis_path = REAL / f"visit_{name}_apis.json"
@@ -91,13 +115,13 @@ def visit(url, name, message, wait, headless, engine=None):
         page = context.new_page()
         page.goto(url, wait_until="domcontentloaded")
         time.sleep(wait)
-        text = (page.title() + " " + page.inner_text("body")).lower()
-        frames = " ".join(frame.url for frame in page.frames).lower()
-        if any(word in text for word in ROBOT_CHECK_WORDS) or any(f in frames for f in ROBOT_CHECK_FRAMES):
+        if robot_check(page) and not (wait_for_me and not headless and wait_for_person(page, name)):
             context.close()
             browser.close()
-            print(f"Visit {name}: the page shows a robot check. Stopped. Collect this visit by hand.")
+            print(f"Visit {name}: the page shows a robot check. Stopped. "
+                  "Run with a visible browser and --wait-for-me to solve it yourself.")
             return False
+        time.sleep(wait if wait_for_me else 0)
         if message:
             box = page.locator("textarea, [contenteditable=true]").first
             if box.count():
@@ -124,10 +148,12 @@ def main():
                         help="what to type into the chat box (nothing private)")
     parser.add_argument("--wait", type=int, default=10, help="seconds to wait after loading and after typing")
     parser.add_argument("--headless", action="store_true", help="no visible window")
+    parser.add_argument("--wait-for-me", action="store_true",
+                        help="if a robot check shows, pause so that you can solve it yourself (visible browser only)")
     args = parser.parse_args()
     names = ["A", "B", "C"] if args.all else [args.visit]
     for name in names:
-        if not visit(args.url, name, args.message, args.wait, args.headless, args.browser):
+        if not visit(args.url, name, args.message, args.wait, args.headless, args.browser, args.wait_for_me):
             return 1
     return 0
 
