@@ -1,0 +1,150 @@
+"""Ghost ID detector: which outside companies recognise my device after I clear everything?
+
+Reads three network logs (HAR files):
+  A = fresh private window on my computer
+  B = another fresh private window, same computer
+  C = a different computer
+Writes output/result.csv and output/about.json.
+"""
+import argparse
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+PROJECT_FOLDER = Path(__file__).parent
+DATA = PROJECT_FOLDER / "data"
+OUTPUT = PROJECT_FOLDER / "output"
+SAMPLE_SITE = "chat.example"
+COLUMNS = ["site", "company", "category", "value", "in_A", "in_B", "in_C", "verdict"]
+MIN_LENGTH = 8  # shorter values match by chance too often
+SKIP_HEADERS = {"user-agent", "accept", "accept-language", "accept-encoding", "host",
+                "content-type", "content-length", "origin", "connection"}
+TOKEN = re.compile(r"[A-Za-z0-9_\-]+")
+
+
+def site_of(host):
+    """Reduce a host like fp.adnet-example.test to its site, adnet-example.test."""
+    parts = host.lower().rstrip(".").split(".")
+    if len(parts) > 2 and len(parts[-1]) == 2 and parts[-2] in ("co", "com", "org", "ac", "gov", "net"):
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+def looks_like_an_id(token):
+    """Long, and a mix of letters and digits: plain words and plain numbers are left out."""
+    letters = sum(ch.isalpha() for ch in token)
+    digits = sum(ch.isdigit() for ch in token)
+    return len(token) >= MIN_LENGTH and letters >= 2 and digits >= 1
+
+
+def texts_of(request):
+    """Every part of a request that can carry an ID: address, headers, body."""
+    url = request.get("url", "")
+    parts = urlsplit(url)
+    yield unquote(parts.query)
+    yield unquote(parts.path)
+    for header in request.get("headers", []):
+        if header.get("name", "").lower() not in SKIP_HEADERS:
+            yield unquote(header.get("value") or "")
+    post = request.get("postData") or {}
+    yield post.get("text") or ""
+    for param in post.get("params") or []:
+        yield param.get("value") or ""
+
+
+def ids_by_site(har, own_sites):
+    """{site: set of ID-like values} for every outside site in one log."""
+    found = {}
+    for item in har.get("log", {}).get("entries", []):
+        request = item.get("request", {})
+        host = urlsplit(request.get("url", "")).hostname
+        if not host or site_of(host) in own_sites:
+            continue
+        values = found.setdefault(site_of(host), set())
+        for text in texts_of(request):
+            values.update(token for token in TOKEN.findall(text) if looks_like_an_id(token))
+    return found
+
+
+def verdict(in_a, in_b, in_c):
+    if in_a and in_b and not in_c:
+        return "ghost ID"
+    if in_a and in_b and in_c:
+        return "setting"
+    return "one-time ID"
+
+
+def find_tracker(site, trackers):
+    for tracker in trackers:
+        known = tracker["domain"].strip().lower()
+        if site == known or site.endswith("." + known):
+            return tracker
+    return None
+
+
+def compare(logs, own_sites, trackers):
+    seen = {name: ids_by_site(har, own_sites) for name, har in logs.items()}
+    pairs = {(site, value) for found in seen.values() for site, values in found.items() for value in values}
+    rows = []
+    for site, value in sorted(pairs):
+        flags = {name: value in seen[name].get(site, set()) for name in "ABC"}
+        tracker = find_tracker(site, trackers)
+        rows.append({
+            "site": site,
+            "company": tracker["company"] if tracker else "Unknown",
+            "category": tracker["category"] if tracker else "unknown",
+            "value": value,
+            "in_A": "yes" if flags["A"] else "no",
+            "in_B": "yes" if flags["B"] else "no",
+            "in_C": "yes" if flags["C"] else "no",
+            "verdict": verdict(flags["A"], flags["B"], flags["C"]),
+        })
+    order = {"ghost ID": 0, "one-time ID": 1, "setting": 2}
+    return sorted(rows, key=lambda row: (order[row["verdict"]], row["site"], row["value"]))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Which outside companies recognise my device?")
+    parser.add_argument("--site", default=SAMPLE_SITE, help="the chatbot's own address, not counted")
+    parser.add_argument("--also", action="append", default=[], help="another address the chatbot owns")
+    parser.add_argument("--a", default=str(DATA / "visit_A.har"), help="log of visit A")
+    parser.add_argument("--b", default=str(DATA / "visit_B.har"), help="log of visit B")
+    parser.add_argument("--c", default=str(DATA / "visit_C.har"), help="log of visit C (other computer)")
+    args = parser.parse_args(argv)
+
+    try:
+        logs = {name: json.loads(Path(path).read_text(encoding="utf-8"))
+                for name, path in (("A", args.a), ("B", args.b), ("C", args.c))}
+        with (DATA / "known_trackers.csv").open(encoding="utf-8", newline="") as file:
+            trackers = list(csv.DictReader(file))
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"Could not read a file: {error}")
+        return 1
+
+    own_sites = {site_of(address) for address in [args.site, *args.also]}
+    rows = compare(logs, own_sites, trackers)
+
+    OUTPUT.mkdir(exist_ok=True)
+    with (OUTPUT / "result.csv").open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+    ghost_sites = sorted({row["site"] for row in rows if row["verdict"] == "ghost ID"})
+    about = {
+        "chatbot": args.site,
+        "sample": args.site == SAMPLE_SITE,
+        "requests": {name: len(har.get("log", {}).get("entries", [])) for name, har in logs.items()},
+        "ghost_sites": ghost_sites,
+    }
+    (OUTPUT / "about.json").write_text(json.dumps(about, indent=2), encoding="utf-8")
+
+    print(f"{len(ghost_sites)} outside companies recognised the device: {', '.join(ghost_sites) or 'none'}.")
+    print("Results saved to output/result.csv")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
