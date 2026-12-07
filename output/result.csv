@@ -1,12 +1,19 @@
-site,company,category,value,in_A,in_B,in_C,fingerprint_features,verdict
-adnet-example.test,Unknown,unknown,gh7Kq2ZpW9xLm4Rt,yes,yes,no,0,ghost ID
-adnet-example.test,Unknown,unknown,Qz81LmNb07TyXc5V,no,no,yes,0,one-time ID
-doubleclick.net,Google,advertising,Kp04XnWq73DfHs9j,no,no,yes,0,one-time ID
-doubleclick.net,Google,advertising,Zq52LmPx81BvRt0c,no,yes,no,0,one-time ID
-doubleclick.net,Google,advertising,a91Fx03KdLq7ZmPw,yes,no,no,0,one-time ID
-hotjar.com,Hotjar,analytics,r4Nd0mV1s1tAAAA1,yes,no,no,0,one-time ID
-hotjar.com,Hotjar,analytics,r4Nd0mV1s1tBBBB2,no,yes,no,0,one-time ID
-hotjar.com,Hotjar,analytics,r4Nd0mV1s1tCCCC3,no,no,yes,0,one-time ID
-adnet-example.test,Unknown,unknown,Hw8Ks2Lp0Qn4Zt6X,yes,yes,yes,0,setting
-doubleclick.net,Google,advertising,G-CHATEX1,yes,yes,yes,0,setting
-googletagmanager.com,Google,tag manager,GTM-K7XQ2PL,yes,yes,yes,0,setting
+site,company,category,value,where,in_A,in_B,in_C,fingerprint_features,verdict
+adnet-example.test,Unknown,unknown,gh7Kq2ZpW9xLm4Rt,sent,yes,yes,no,0,ghost ID
+chat.example,the chatbot itself,first party,dEv1Ce7Kq2Zp9Lm4,came back,yes,yes,no,0,ghost ID
+visitor-id.test,Unknown,unknown,vX3kP9mQ2rT7wZ5n,came back,yes,yes,no,0,ghost ID
+adnet-example.test,Unknown,unknown,Qz81LmNb07TyXc5V,sent,no,no,yes,0,one-time ID
+chat.example,the chatbot itself,first party,dEv2Xy5Wq8Rt1Uo3,came back,no,no,yes,0,one-time ID
+doubleclick.net,Google,advertising,Kp04XnWq73DfHs9j,sent,no,no,yes,0,one-time ID
+doubleclick.net,Google,advertising,Zq52LmPx81BvRt0c,sent,no,yes,no,0,one-time ID
+doubleclick.net,Google,advertising,a91Fx03KdLq7ZmPw,sent,yes,no,no,0,one-time ID
+hotjar.com,Hotjar,analytics,r4Nd0mV1s1tAAAA1,sent,yes,no,no,0,one-time ID
+hotjar.com,Hotjar,analytics,r4Nd0mV1s1tBBBB2,sent,no,yes,no,0,one-time ID
+hotjar.com,Hotjar,analytics,r4Nd0mV1s1tCCCC3,sent,no,no,yes,0,one-time ID
+visitor-id.test,Unknown,unknown,req7Aa1Bb2Cc3Dd4,came back,yes,no,no,0,one-time ID
+visitor-id.test,Unknown,unknown,req8Ee5Ff6Gg7Hh8,came back,no,yes,no,0,one-time ID
+visitor-id.test,Unknown,unknown,req9Ii9Jj0Kk1Ll2,came back,no,no,yes,0,one-time ID
+visitor-id.test,Unknown,unknown,vB8nL4cH6jD1sF0g,came back,no,no,yes,0,one-time ID
+adnet-example.test,Unknown,unknown,Hw8Ks2Lp0Qn4Zt6X,sent,yes,yes,yes,0,setting
+doubleclick.net,Google,advertising,G-CHATEX1,sent,yes,yes,yes,0,setting
+googletagmanager.com,Google,tag manager,GTM-K7XQ2PL,sent,yes,yes,yes,0,setting

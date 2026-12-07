@@ -1,10 +1,18 @@
-"""Ghost ID detector: which outside companies recognise my device after I clear everything?
+"""Ghost ID detector: who recognises my device after I clear everything?
 
 Reads three network logs (HAR files):
   A = fresh private window on my computer
   B = another fresh private window, same computer
   C = a different browser engine (Firefox) on the same laptop, or a different computer
-and, if present, which scripts used fingerprinting features in each visit (visit_X_apis.json).
+and, if present, which scripts used fingerprinting features in each visit (visit_X_apis.json)
+and what the browser itself reported about the device (visit_X_device.json).
+
+It looks in three places:
+  sent                 ID-like values the browser sends to outside companies
+  came back            ID-like values servers send back (cookies, headers, short answers),
+                       the only way to see a code that a server builds from raw details
+  device details sent  the device's own screen size, time zone, languages or graphics card,
+                       found in what was sent, also to the chatbot itself
 Writes output/result.csv and output/about.json.
 """
 import argparse
@@ -19,12 +27,22 @@ PROJECT_FOLDER = Path(__file__).parent
 DATA = PROJECT_FOLDER / "data"
 OUTPUT = PROJECT_FOLDER / "output"
 SAMPLE_SITE = "chat.example"
-COLUMNS = ["site", "company", "category", "value", "in_A", "in_B", "in_C", "fingerprint_features", "verdict"]
+COLUMNS = ["site", "company", "category", "value", "where", "in_A", "in_B", "in_C", "fingerprint_features", "verdict"]
 MIN_LENGTH = 8  # shorter values match by chance too often
 FINGERPRINTER = 3  # a company whose scripts use this many fingerprinting features
 SKIP_HEADERS = {"user-agent", "accept", "accept-language", "accept-encoding", "host",
                 "content-type", "content-length", "origin", "connection"}
 TOKEN = re.compile(r"[A-Za-z0-9_\-]+")
+# Answer headers that say nothing about the visitor.
+SKIP_ANSWER_HEADERS = {"date", "etag", "last-modified", "expires", "cache-control", "content-type",
+                       "content-length", "content-encoding", "server", "vary", "age", "connection",
+                       "keep-alive", "transfer-encoding", "alt-svc", "strict-transport-security",
+                       "access-control-allow-origin", "access-control-allow-credentials",
+                       "access-control-allow-headers", "access-control-allow-methods",
+                       "access-control-expose-headers", "x-content-type-options", "content-security-policy"}
+ANSWER_TYPES = ("json", "text/plain")  # scripts, pages and styles are the same files for everyone
+MAX_ANSWER = 20_000  # characters of an answer that are read
+CHATBOT_ITSELF = "the chatbot itself"
 # Bot-check companies: their codes show up only when a visit is challenged, which is not tracking.
 ROBOT_CHECK_SITES = {"cloudflare.com", "hcaptcha.com", "arkoselabs.com"}
 
@@ -59,17 +77,70 @@ def texts_of(request):
         yield param.get("value") or ""
 
 
-def ids_by_site(har, own_sites):
-    """{site: set of ID-like values} for every outside site in one log."""
-    found = {}
+def texts_of_answer(response, cookies_only=False):
+    """Every part of a server's answer that can carry an ID: cookies, headers, short text answers."""
+    for header in response.get("headers", []):
+        name = header.get("name", "").lower()
+        if name == "set-cookie" or (not cookies_only and name not in SKIP_ANSWER_HEADERS):
+            yield unquote(header.get("value") or "")
+    content = response.get("content") or {}
+    if not cookies_only and content.get("encoding") != "base64" \
+            and any(kind in (content.get("mimeType") or "") for kind in ANSWER_TYPES):
+        yield (content.get("text") or "")[:MAX_ANSWER]
+
+
+def entries_by_site(har):
+    """(site, request, response) for every entry, robot-check companies left out."""
     for item in har.get("log", {}).get("entries", []):
         request = item.get("request", {})
         host = urlsplit(request.get("url", "")).hostname
-        if not host or site_of(host) in own_sites or site_of(host) in ROBOT_CHECK_SITES:
-            continue
-        values = found.setdefault(site_of(host), set())
-        for text in texts_of(request):
-            values.update(token for token in TOKEN.findall(text) if looks_like_an_id(token))
+        if host and site_of(host) not in ROBOT_CHECK_SITES:
+            yield site_of(host), request, item.get("response") or {}
+
+
+def ids_by_site(har, own_sites):
+    """{(site, where): set of ID-like values} in one log.
+    Sent: only to outside sites. Came back: from outside sites, and cookies set by the chatbot itself."""
+    found = {}
+    for site, request, response in entries_by_site(har):
+        own = site in own_sites
+        texts = {"came back": list(texts_of_answer(response, cookies_only=own))}
+        if not own:
+            texts["sent"] = list(texts_of(request))
+        for where, parts in texts.items():
+            values = found.setdefault((site, where), set())
+            for text in parts:
+                values.update(token for token in TOKEN.findall(text) if looks_like_an_id(token))
+    return found
+
+
+def detail_patterns(device):
+    """{label: pattern} for the device details that are specific enough to recognise in traffic."""
+    patterns = {}
+    width, _, height = (device.get("screen") or "").partition("x")
+    if width.isdigit() and height.isdigit():
+        patterns[f"screen {width}x{height}"] = re.compile(rf"(?<!\d){width}\D{{1,20}}{height}(?!\d)")
+    zone = device.get("timeZone") or ""
+    if "/" in zone:  # "UTC" alone is in every date
+        patterns[f"time zone {zone}"] = re.compile(re.escape(zone))
+    languages = device.get("languages") or ""
+    if "," in languages:  # a single "en-US" is too common to mean anything
+        patterns[f"languages {languages}"] = re.compile(re.escape(languages))
+    gpu = device.get("gpu") or ""
+    if len(gpu) >= 12:
+        patterns[f"graphics card {gpu}"] = re.compile(re.escape(gpu))
+    return patterns
+
+
+def details_by_site(har, device):
+    """{site: set of device-detail labels} found in what was sent, the chatbot itself included."""
+    patterns = detail_patterns(device)
+    found = {}
+    for site, request, _ in entries_by_site(har):
+        text = "\n".join(texts_of(request))
+        for label, pattern in patterns.items():
+            if pattern.search(text):
+                found.setdefault(site, set()).add(label)
     return found
 
 
@@ -93,10 +164,18 @@ def features_by_site(api_logs):
     return found
 
 
+def read_beside(har_path, suffix, empty):
+    """visit_A.har -> visit_A<suffix> beside it; `empty` if there is none."""
+    path = Path(har_path).with_name(Path(har_path).stem + suffix)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else empty
+
+
 def read_api_log(har_path):
-    """visit_A.har -> visit_A_apis.json beside it; an empty list if there is none."""
-    path = Path(har_path).with_name(Path(har_path).stem + "_apis.json")
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    return read_beside(har_path, "_apis.json", [])
+
+
+def read_device(har_path):
+    return read_beside(har_path, "_device.json", {})
 
 
 def find_tracker(site, trackers):
@@ -107,27 +186,42 @@ def find_tracker(site, trackers):
     return None
 
 
-def compare(logs, own_sites, trackers, api_logs=()):
+def compare(logs, own_sites, trackers, api_logs=(), devices=None):
+    devices = devices or {}
     seen = {name: ids_by_site(har, own_sites) for name, har in logs.items()}
+    details = {name: details_by_site(har, devices.get(name, {})) for name, har in logs.items()}
     features = features_by_site(api_logs)
-    pairs = {(site, value) for found in seen.values() for site, values in found.items() for value in values}
-    rows = []
-    for site, value in sorted(pairs):
-        flags = {name: value in seen[name].get(site, set()) for name in "ABC"}
+
+    def describe(site):
+        if site in own_sites:
+            return CHATBOT_ITSELF, "first party"
         tracker = find_tracker(site, trackers)
-        used = len(features.get(site, set()))
-        rows.append({
-            "site": site,
-            "company": tracker["company"] if tracker else "Unknown",
-            "category": tracker["category"] if tracker else "unknown",
-            "value": value,
-            "in_A": "yes" if flags["A"] else "no",
-            "in_B": "yes" if flags["B"] else "no",
-            "in_C": "yes" if flags["C"] else "no",
-            "fingerprint_features": used,
-            "verdict": verdict(flags["A"], flags["B"], flags["C"], used),
-        })
-    order = {"ghost ID": 0, "possible ghost ID": 1, "one-time ID": 2, "setting": 3}
+        return (tracker["company"], tracker["category"]) if tracker else ("Unknown", "unknown")
+
+    def row(site, value, where, flags, result):
+        company, category = describe(site)
+        return {"site": site, "company": company, "category": category, "value": value, "where": where,
+                **{f"in_{name}": "yes" if flags[name] else "no" for name in "ABC"},
+                "fingerprint_features": len(features.get(site, set())), "verdict": result}
+
+    # A value counts once per site: in a visit if it was sent or came back there.
+    where_of = {}
+    for found in seen.values():
+        for (site, where), values in found.items():
+            for value in values:
+                where_of.setdefault((site, value), set()).add(where)
+    rows = []
+    for (site, value), wheres in sorted(where_of.items()):
+        flags = {name: any(value in seen[name].get((site, where), set()) for where in wheres) for name in "ABC"}
+        where = "sent and came back" if len(wheres) == 2 else wheres.pop()
+        rows.append(row(site, value, where, flags,
+                        verdict(flags["A"], flags["B"], flags["C"], len(features.get(site, set())))))
+    labels = {(site, label) for found in details.values() for site, found_labels in found.items()
+              for label in found_labels}
+    for site, label in sorted(labels):
+        flags = {name: label in details[name].get(site, set()) for name in "ABC"}
+        rows.append(row(site, label, "device details sent", flags, "device details sent"))
+    order = {"ghost ID": 0, "possible ghost ID": 1, "device details sent": 2, "one-time ID": 3, "setting": 4}
     return sorted(rows, key=lambda row: (order[row["verdict"]], row["site"], row["value"]))
 
 
@@ -138,12 +232,15 @@ def main(argv=None):
     parser.add_argument("--a", default=str(DATA / "visit_A.har"), help="log of visit A")
     parser.add_argument("--b", default=str(DATA / "visit_B.har"), help="log of visit B")
     parser.add_argument("--c", default=str(DATA / "visit_C.har"), help="log of visit C (other browser or computer)")
+    parser.add_argument("--output", default=str(OUTPUT), help="folder for result.csv and about.json")
     args = parser.parse_args(argv)
+    output = Path(args.output)
 
     try:
         logs = {name: json.loads(Path(path).read_text(encoding="utf-8"))
                 for name, path in (("A", args.a), ("B", args.b), ("C", args.c))}
         api_logs = [read_api_log(path) for path in (args.a, args.b, args.c)]
+        devices = {name: read_device(path) for name, path in (("A", args.a), ("B", args.b), ("C", args.c))}
         with (DATA / "known_trackers.csv").open(encoding="utf-8", newline="") as file:
             trackers = list(csv.DictReader(file))
     except (OSError, json.JSONDecodeError) as error:
@@ -151,29 +248,34 @@ def main(argv=None):
         return 1
 
     own_sites = {site_of(address) for address in [args.site, *args.also]}
-    rows = compare(logs, own_sites, trackers, api_logs)
+    rows = compare(logs, own_sites, trackers, api_logs, devices)
 
-    OUTPUT.mkdir(exist_ok=True)
-    with (OUTPUT / "result.csv").open("w", encoding="utf-8", newline="") as file:
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / "result.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
     ghost_sites = sorted({row["site"] for row in rows if row["verdict"] == "ghost ID"})
     possible_sites = sorted({row["site"] for row in rows if row["verdict"] == "possible ghost ID"} - set(ghost_sites))
+    detail_sites = sorted({row["site"] for row in rows if row["verdict"] == "device details sent"})
     about = {
         "chatbot": args.site,
         "sample": args.site == SAMPLE_SITE,
         "requests": {name: len(har.get("log", {}).get("entries", [])) for name, har in logs.items()},
         "ghost_sites": ghost_sites,
         "possible_ghost_sites": possible_sites,
+        "device_detail_sites": detail_sites,
         "feature_logs": any(api_logs),
+        "device_logs": any(devices.values()),
     }
-    (OUTPUT / "about.json").write_text(json.dumps(about, indent=2), encoding="utf-8")
+    (output / "about.json").write_text(json.dumps(about, indent=2), encoding="utf-8")
 
-    print(f"{len(ghost_sites)} outside companies recognised the device: {', '.join(ghost_sites) or 'none'}.")
+    print(f"{len(ghost_sites)} sites recognised the device: {', '.join(ghost_sites) or 'none'}.")
     if possible_sites:
         print(f"Possibly also: {', '.join(possible_sites)} (same ID in both browsers, and fingerprinting features used).")
-    print("Results saved to output/result.csv")
+    if detail_sites:
+        print(f"Raw device details were sent to: {', '.join(detail_sites)}.")
+    print(f"Results saved to {output / 'result.csv'}")
     return 0
 
 

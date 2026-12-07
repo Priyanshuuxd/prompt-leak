@@ -19,38 +19,47 @@ table = pd.read_csv(OUTPUT / "result.csv")
 about = json.loads((OUTPUT / "about.json").read_text(encoding="utf-8"))
 ghost_sites = about["ghost_sites"]
 possible_sites = about.get("possible_ghost_sites", [])
+detail_sites = about.get("device_detail_sites", [])
+if "where" not in table.columns:  # results made by an older version
+    table.insert(4, "where", "sent")
 
 # 1. The answer
 if ghost_sites:
-    st.error(f"Yes. {len(ghost_sites)} outside "
-             f"{'company' if len(ghost_sites) == 1 else 'companies'} recognised this computer "
+    st.error(f"Yes. {len(ghost_sites)} {'site' if len(ghost_sites) == 1 else 'sites'} recognised this computer "
              f"in a brand-new private window: {', '.join(ghost_sites)}.")
 else:
-    st.success("No. No outside company sent the same ID twice from fresh private windows.")
+    st.success("No. No site sent or gave back the same ID twice from fresh private windows.")
+if detail_sites:
+    st.info(f"Raw device details (screen size, time zone, languages or graphics card) were sent to: "
+            f"{', '.join(detail_sites)}. A server can build a ghost ID from these without it ever showing.")
 if possible_sites:
     st.warning(f"Check by hand: {', '.join(possible_sites)} sent the same ID in both browsers "
                "and its scripts used fingerprinting features.")
-cols = st.columns(4)
+cols = st.columns(5)
 for col, (label, verdict) in zip(cols, [("Ghost IDs", "ghost ID"), ("Possible", "possible ghost ID"),
+                                        ("Device details", "device details sent"),
                                         ("One-time IDs", "one-time ID"), ("Settings", "setting")]):
     col.metric(label, int((table["verdict"] == verdict).sum()))
 
 # 2. Controls (at most two)
 left, right = st.columns(2)
-only_ghosts = left.checkbox("Show only ghost IDs", value=True)
+only_ghosts = left.checkbox("Show only ghost IDs and device details", value=True)
 site = right.selectbox("Company", ["All"] + sorted(table["site"].unique()))
 
 # 3. Details
 shown = table
 if only_ghosts:
-    shown = shown[shown["verdict"] == "ghost ID"]
+    shown = shown[shown["verdict"].isin(["ghost ID", "possible ghost ID", "device details sent"])]
 if site != "All":
     shown = shown[shown["site"] == site]
 st.dataframe(shown, hide_index=True, width="stretch")
 st.caption("Ghost ID = the same value in visit A and visit B (two fresh Chromium windows) but a different "
            "one in visit C (Firefox, or another computer). Possible ghost ID = the same in all three, from a "
            "company whose scripts used 3 or more fingerprinting features (canvas, WebGL, audio, screen and more). "
-           "One-time ID = changes every visit, harmless. Setting = the same for everyone.")
+           "One-time ID = changes every visit, harmless. Setting = the same for everyone. "
+           "Where: sent = the browser sent it; came back = a server gave it back (cookie or answer), "
+           "the only way to see a code a server builds itself; device details sent = this device's own "
+           "screen size, time zone, languages or graphics card were found in what was sent.")
 
 # 4. Where the data comes from
 requests = about["requests"]

@@ -26,13 +26,18 @@ class SampleVisits(unittest.TestCase):
             cls.columns = reader.fieldnames
             cls.rows = list(reader)
 
+    def row(self, value):
+        found = [row for row in self.rows if row["value"] == value]
+        self.assertEqual(len(found), 1, f"{value} should appear in exactly one row")
+        return found[0]
+
     def verdict(self, value):
         found = [row["verdict"] for row in self.rows if row["value"] == value]
         self.assertEqual(len(found), 1, f"{value} should appear in exactly one row")
         return found[0]
 
     def test_result_has_the_columns_from_the_readme(self):
-        self.assertEqual(self.columns, ["site", "company", "category", "value",
+        self.assertEqual(self.columns, ["site", "company", "category", "value", "where",
                                         "in_A", "in_B", "in_C", "fingerprint_features", "verdict"])
 
     def test_same_in_A_and_B_but_different_on_C_is_a_ghost_id(self):
@@ -56,8 +61,32 @@ class SampleVisits(unittest.TestCase):
         self.assertEqual(counts["googletagmanager.com"], "1")
         self.assertEqual(counts["hotjar.com"], "0")
 
-    def test_the_chatbots_own_addresses_are_never_listed(self):
-        self.assertFalse([row for row in self.rows if row["site"] == "chat.example"])
+    def test_the_chatbots_own_requests_are_never_listed_as_sent_ids(self):
+        # Its own session codes are not tracking; only what it sends back or reads about the device counts.
+        self.assertFalse([row for row in self.rows if row["site"] == "chat.example" and row["where"] == "sent"])
+
+    def test_a_code_the_server_sends_back_is_a_ghost_id_too(self):
+        # Demo site, Dec 7: a server-side fingerprinter was invisible, because only requests were read.
+        row = self.row("vX3kP9mQ2rT7wZ5n")
+        self.assertEqual(row["verdict"], "ghost ID")
+        self.assertEqual(row["where"], "came back")
+        self.assertEqual(row["site"], "visitor-id.test")
+
+    def test_a_random_code_in_the_servers_answer_is_a_one_time_id(self):
+        self.assertEqual(self.verdict("req7Aa1Bb2Cc3Dd4"), "one-time ID")
+
+    def test_a_device_cookie_set_by_the_chatbot_itself_is_a_ghost_id(self):
+        row = self.row("dEv1Ce7Kq2Zp9Lm4")
+        self.assertEqual((row["site"], row["company"], row["where"], row["verdict"]),
+                         ("chat.example", "the chatbot itself", "came back", "ghost ID"))
+
+    def test_raw_device_details_sent_to_a_server_are_listed(self):
+        sent = {(row["site"], row["value"]): row for row in self.rows if row["verdict"] == "device details sent"}
+        self.assertIn(("adnet-example.test", "screen 1920x1080"), sent)
+        self.assertIn(("visitor-id.test", "time zone Europe/Berlin"), sent)
+        gpu = sent[("chat.example", "graphics card ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)")]
+        self.assertEqual((gpu["in_A"], gpu["in_B"], gpu["in_C"]), ("yes", "yes", "no"))
+        self.assertEqual(sent[("visitor-id.test", "screen 1920x1080")]["where"], "device details sent")
 
     def test_robot_check_companies_are_never_listed(self):
         # Real run on chatgpt.com, Dec 7: a Cloudflare check shown only to Chromium looked like 3 ghost IDs.
@@ -71,7 +100,8 @@ class SampleVisits(unittest.TestCase):
     def test_the_page_info_says_it_is_sample_data(self):
         about = json.loads((PROJECT_FOLDER / "output" / "about.json").read_text())
         self.assertTrue(about["sample"])
-        self.assertEqual(about["ghost_sites"], ["adnet-example.test"])
+        self.assertEqual(about["ghost_sites"], ["adnet-example.test", "chat.example", "visitor-id.test"])
+        self.assertEqual(about["device_detail_sites"], ["adnet-example.test", "chat.example", "visitor-id.test"])
 
 
 class WithoutFeatureLogs(unittest.TestCase):

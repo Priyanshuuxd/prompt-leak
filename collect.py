@@ -4,8 +4,9 @@
 
 runs three visits one after another, each in a fresh browser with no cookies or saved data:
   A = Chromium, B = Chromium again, C = Firefox (a different browser engine)
-For every visit it saves the network log (data/real/visit_X.har) and which scripts used
-browser features that are typical for fingerprinting (data/real/visit_X_apis.json).
+For every visit it saves the network log (data/real/visit_X.har), which scripts used
+browser features that are typical for fingerprinting (data/real/visit_X_apis.json), and what the
+browser reports about the device, like screen size and graphics card (data/real/visit_X_device.json).
 The idea of watching these features comes from DuckDuckGo's Tracker Radar Collector and OpenWPM.
 
 If a page asks "are you a robot?", the script never tries to get around it. With a visible
@@ -78,6 +79,20 @@ WATCH_FINGERPRINT_APIS = """
 """
 
 
+# What this browser reports about the device, so that backend.py can spot these raw details in the traffic.
+READ_DEVICE = """() => {
+  let gpu = '';
+  try {
+    const g = document.createElement('canvas').getContext('webgl');
+    const info = g.getExtension('WEBGL_debug_renderer_info');
+    gpu = info ? g.getParameter(info.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER);
+  } catch (e) {}
+  return {screen: screen.width + 'x' + screen.height, colorDepth: screen.colorDepth,
+          timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, languages: navigator.languages.join(','),
+          cores: navigator.hardwareConcurrency, memory: navigator.deviceMemory || null, gpu: gpu};
+}"""
+
+
 def robot_check(page):
     """True while the page shows a robot check, on the page itself or in a hidden frame."""
     try:
@@ -110,10 +125,13 @@ def can_click(box):
         return False
 
 
-def visit(url, name, message, wait, headless, engine=None, wait_for_me=False):
-    REAL.mkdir(parents=True, exist_ok=True)
-    har_path = REAL / f"visit_{name}.har"
-    apis_path = REAL / f"visit_{name}_apis.json"
+def visit(url, name, message, wait, headless, engine=None, wait_for_me=False, out=REAL):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    har_path = out / f"visit_{name}.har"
+    apis_path = out / f"visit_{name}_apis.json"
+    device_path = out / f"visit_{name}_device.json"
+    device = {}
     engine = engine or BROWSER_OF[name]
     calls = []
     with sync_playwright() as p:
@@ -131,6 +149,10 @@ def visit(url, name, message, wait, headless, engine=None, wait_for_me=False):
                   "Run with a visible browser and --wait-for-me to solve it yourself.")
             return False
         time.sleep(wait if wait_for_me else 0)
+        try:
+            device = page.evaluate(READ_DEVICE)
+        except Exception:  # the page is navigating; the details stay unknown for this visit
+            pass
         if message:
             box = page.locator("textarea, [contenteditable=true]").first
             if wait_for_me and not headless and not can_click(box):
@@ -149,6 +171,7 @@ def visit(url, name, message, wait, headless, engine=None, wait_for_me=False):
         context.close()  # this writes the HAR file
         browser.close()
     apis_path.write_text(json.dumps(calls, indent=1), encoding="utf-8")
+    device_path.write_text(json.dumps(device, indent=1), encoding="utf-8")
     print(f"Visit {name} ({engine}): saved {har_path.name} and {len(calls)} fingerprinting-feature uses")
     return True
 
@@ -165,12 +188,13 @@ def main():
                         help="what to type into the chat box (nothing private)")
     parser.add_argument("--wait", type=int, default=10, help="seconds to wait after loading and after typing")
     parser.add_argument("--headless", action="store_true", help="no visible window")
+    parser.add_argument("--out", default=str(REAL), help="folder for the logs (default data/real)")
     parser.add_argument("--wait-for-me", action="store_true",
                         help="if a robot check shows, pause so that you can solve it yourself (visible browser only)")
     args = parser.parse_args()
     names = ["A", "B", "C"] if args.all else [args.visit]
     for name in names:
-        if not visit(args.url, name, args.message, args.wait, args.headless, args.browser, args.wait_for_me):
+        if not visit(args.url, name, args.message, args.wait, args.headless, args.browser, args.wait_for_me, args.out):
             return 1
     return 0
 
