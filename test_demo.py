@@ -91,3 +91,52 @@ class DemoSite(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+PLANT_PORT = 8767
+
+
+@unittest.skipUnless(browsers_installed(), "Playwright browsers not installed")
+class CatchOnDemoSite(unittest.TestCase):
+    """collect.py --plant and catch.py: both known ghost IDs must be CAUGHT, and nothing else."""
+
+    @classmethod
+    def setUpClass(cls):
+        server = demo_site.start(PLANT_PORT)
+        cls.folder = tempfile.TemporaryDirectory()
+        logs, out = Path(cls.folder.name) / "logs", Path(cls.folder.name) / "out"
+        try:
+            subprocess.run([sys.executable, "collect.py", f"http://chat.localhost:{PLANT_PORT}", "--all", "--plant",
+                            "--headless", "--wait", "3", "--out", str(logs)],
+                           cwd=PROJECT_FOLDER, capture_output=True, text=True, check=True)
+        finally:
+            server.shutdown()
+            server.server_close()
+        subprocess.run([sys.executable, "catch.py", "--site", "chat.localhost", "--logs", str(logs), "--output", str(out)],
+                       cwd=PROJECT_FOLDER, capture_output=True, text=True, check=True)
+        with (out / "caught.csv").open(encoding="utf-8", newline="") as file:
+            cls.rows = list(csv.DictReader(file))
+        # The same logs as "another computer": every code there is the same, so all of them must be cleared.
+        subprocess.run([sys.executable, "catch.py", "--site", "chat.localhost", "--logs", str(logs),
+                        "--other", str(logs), "--output", str(out / "other")],
+                       cwd=PROJECT_FOLDER, capture_output=True, text=True, check=True)
+        with (out / "other" / "caught.csv").open(encoding="utf-8", newline="") as file:
+            cls.cleared = list(csv.DictReader(file))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.folder.cleanup()
+
+    def test_both_planted_ghost_ids_are_caught(self):
+        caught = {row["site"] for row in self.rows if row["verdict"].startswith("CAUGHT")}
+        self.assertEqual(caught, {"fp-client.localhost", "fp-server.localhost"})
+
+    def test_the_random_visit_code_and_the_site_key_are_not_caught(self):
+        self.assertFalse([row for row in self.rows if row["site"] == "analytics.localhost"])
+
+    def test_made_up_device_details_sent_raw_are_found(self):
+        raw = {row["value"] for row in self.rows if row["verdict"].startswith("device details sent")}
+        self.assertIn("1371x917", raw)
+
+    def test_a_code_that_is_the_same_on_another_computer_is_cleared(self):
+        self.assertFalse([row for row in self.cleared if row["verdict"].startswith("CAUGHT")])

@@ -118,7 +118,6 @@ if __name__ == "__main__":
     start(port)
     print(f"Demo chatbot running at http://chat.localhost:{port} (Ctrl+C to stop)")
     try:
-        Thread(target=lambda: None).join()
         import time
         while True:
             time.sleep(3600)

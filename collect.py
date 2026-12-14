@@ -26,12 +26,61 @@ ROBOT_CHECK_WORDS = ("captcha", "are you a robot", "verify you are human", "i'm 
                      "just a moment", "checking your browser")
 # Robot checks often run in a hidden frame, so their words never show on the page itself.
 ROBOT_CHECK_FRAMES = ("challenges.cloudflare.com", "hcaptcha.com", "google.com/recaptcha", "arkoselabs.com")
-BROWSER_OF = {"A": "chromium", "B": "chromium", "C": "firefox", "D": "chromium", "E": "chromium"}
+BROWSER_OF = {"A": "chromium", "B": "chromium", "C": "firefox", "D": "chromium", "E": "chromium",
+              "F": "chromium", "G": "chromium", "H": "chromium"}
 # --vary: the same Chromium with one detail changed, to see which detail a ghost ID depends on.
 CHANGE_OF = {
     "D": {"screen": {"width": 2560, "height": 1440}, "viewport": {"width": 1600, "height": 900}},  # other screen size
     "E": {"timezone_id": "America/New_York"},  # other time zone
 }
+
+# --plant: F and G pretend to be one made-up device, H another made-up device. Same browser, same
+# version, same network as A and B: only the device details change. A code that is the same in A and B,
+# the same in F and G, but different between them, is built from the device details: a ghost ID, caught.
+# The made-up values are easy to spot if the page sends them raw (TestGPU 4141, 13 cores, screen 1371x917).
+PLANTED = {
+    "F": {"cores": 13, "memory": 2, "gpu": "ANGLE (GhostTest, TestGPU 4141 Direct3D11)", "vendor": "GhostTest Inc.", "seed": 41},
+    "G": {"cores": 13, "memory": 2, "gpu": "ANGLE (GhostTest, TestGPU 4141 Direct3D11)", "vendor": "GhostTest Inc.", "seed": 41},
+    "H": {"cores": 7, "memory": 4, "gpu": "ANGLE (GhostTest, TestGPU 7272 Direct3D11)", "vendor": "GhostTest Inc.", "seed": 72},
+}
+CHANGE_OF.update({"F": {"screen": {"width": 1371, "height": 917}}, "G": {"screen": {"width": 1371, "height": 917}},
+                  "H": {"screen": {"width": 1543, "height": 1027}}})
+PLANT_ORDER = ["A", "F", "B", "G", "H"]  # interleaved, so a code that only changes with time cannot look like a ghost ID
+
+# Runs before the site's scripts and replaces what they read about the device with the made-up values.
+PLANT_DEVICE = """
+((P) => {
+  const fixed = (owner, prop, value) => { try { Object.defineProperty(owner, prop, {get: () => value, configurable: true}); } catch (e) {} };
+  fixed(Navigator.prototype, 'hardwareConcurrency', P.cores);
+  fixed(Navigator.prototype, 'deviceMemory', P.memory);
+  for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
+    if (!C) continue;
+    const original = C.prototype.getParameter;
+    C.prototype.getParameter = function (x) {
+      if (x === 37446) return P.gpu;     // UNMASKED_RENDERER_WEBGL
+      if (x === 37445) return P.vendor;  // UNMASKED_VENDOR_WEBGL
+      return original.call(this, x);
+    };
+  }
+  // Canvas: the same small change for the same made-up device, so a canvas hash changes with the device.
+  const toDataURL = HTMLCanvasElement.prototype.toDataURL;
+  HTMLCanvasElement.prototype.toDataURL = function (...args) {
+    try {
+      if (this.width && this.height) {
+        const copy = document.createElement('canvas');
+        copy.width = this.width; copy.height = this.height;
+        const ctx = copy.getContext('2d');
+        ctx.drawImage(this, 0, 0);
+        const d = ctx.getImageData(0, 0, Math.min(copy.width, 8), Math.min(copy.height, 8));
+        for (let i = 0; i < d.data.length; i += 4) d.data[i] ^= (P.seed >> ((i / 4) % 6)) & 1;
+        ctx.putImageData(d, 0, 0);
+        return toDataURL.apply(copy, args);
+      }
+    } catch (e) {}
+    return toDataURL.apply(this, args);
+  };
+})(__PROFILE__);
+"""
 
 # Runs in every page and frame before the site's own scripts. It only watches: each wrapped
 # feature still works normally, and the first call per feature and script is reported once.
@@ -144,6 +193,8 @@ def visit(url, name, message, wait, headless, engine=None, wait_for_me=False, ou
         browser = getattr(p, engine).launch(headless=headless)
         context = browser.new_context(record_har_path=str(har_path), **CHANGE_OF.get(name, {}))
         context.expose_binding("__ghostReport", lambda source, api, script: calls.append({"api": api, "script": script}))
+        if name in PLANTED:
+            context.add_init_script(PLANT_DEVICE.replace("__PROFILE__", json.dumps(PLANTED[name])))
         context.add_init_script(WATCH_FINGERPRINT_APIS)
         page = context.new_page()
         page.goto(url, wait_until="domcontentloaded")
@@ -197,10 +248,15 @@ def main():
     parser.add_argument("--out", default=str(REAL), help="folder for the logs (default data/real)")
     parser.add_argument("--vary", action="store_true",
                         help="with --all: two more Chromium visits, D with another screen size, E with another time zone")
+    parser.add_argument("--plant", action="store_true",
+                        help="with --all: visits A, F, B, G, H, C. F and G pretend to be one made-up device, H another")
     parser.add_argument("--wait-for-me", action="store_true",
                         help="if a robot check shows, pause so that you can solve it yourself (visible browser only)")
     args = parser.parse_args()
-    names = (["A", "B", "C"] + (["D", "E"] if args.vary else [])) if args.all else [args.visit]
+    if args.all and args.plant:
+        names = PLANT_ORDER + ["C"] + (["D", "E"] if args.vary else [])
+    else:
+        names = (["A", "B", "C"] + (["D", "E"] if args.vary else [])) if args.all else [args.visit]
     for name in names:
         if not visit(args.url, name, args.message, args.wait, args.headless, args.browser, args.wait_for_me, args.out):
             return 1
