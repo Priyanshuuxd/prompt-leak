@@ -156,9 +156,10 @@ def file_names(har):
     return names
 
 
-def ids_by_site(har, own_sites):
+def ids_by_site(har, own_sites, first_party=False):
     """{(site, where): set of ID-like values} in one log.
-    Sent: only to outside sites. Came back: from outside sites, and cookies set by the chatbot itself.
+    Sent: only to outside sites, or with first_party also to the chatbot itself ("sent to the chatbot").
+    Came back: from outside sites, and cookies set by the chatbot itself.
     Script and style file names are left out, and so are the headers of static files (only their cookies count)."""
     found = {}
     skip = file_names(har)
@@ -167,6 +168,9 @@ def ids_by_site(har, own_sites):
         texts = {"came back": list(texts_of_answer(response, cookies_only=own or is_static(request, response) or from_cache(response)))}
         if not own:
             texts["sent"] = list(texts_of(request, with_path=not is_script(request, response)))
+        elif first_party and not is_static(request, response):
+            # The chatbot's own scripts can build a device code and send it home (paskn on #9, Dec 14: it counts).
+            texts["sent to the chatbot"] = list(texts_of(request, with_path=False))
         for where, parts in texts.items():
             values = found.setdefault((site, where), set())
             for text in parts:
@@ -247,9 +251,12 @@ def find_tracker(site, trackers):
     return None
 
 
-def compare(logs, own_sites, trackers, api_logs=(), devices=None):
+WHERE_ORDER = ["sent", "sent to the chatbot", "came back"]
+
+
+def compare(logs, own_sites, trackers, api_logs=(), devices=None, first_party=False):
     devices = devices or {}
-    seen = {name: ids_by_site(har, own_sites) for name, har in logs.items()}
+    seen = {name: ids_by_site(har, own_sites, first_party) for name, har in logs.items()}
     details = {name: details_by_site(har, devices.get(name, {})) for name, har in logs.items()}
     features = features_by_site(api_logs)
 
@@ -274,7 +281,7 @@ def compare(logs, own_sites, trackers, api_logs=(), devices=None):
     rows = []
     for (site, value), wheres in sorted(where_of.items()):
         flags = {name: any(value in seen[name].get((site, where), set()) for where in wheres) for name in "ABC"}
-        where = "sent and came back" if len(wheres) == 2 else wheres.pop()
+        where = " and ".join(sorted(wheres, key=WHERE_ORDER.index))
         rows.append(row(site, value, where, flags,
                         verdict(flags["A"], flags["B"], flags["C"], len(features.get(site, set())))))
     labels = {(site, label) for found in details.values() for site, found_labels in found.items()
@@ -294,6 +301,8 @@ def main(argv=None):
     parser.add_argument("--b", default=str(DATA / "visit_B.har"), help="log of visit B")
     parser.add_argument("--c", default=str(DATA / "visit_C.har"), help="log of visit C (other browser or computer)")
     parser.add_argument("--output", default=str(OUTPUT), help="folder for result.csv and about.json")
+    parser.add_argument("--first-party", action="store_true",
+                        help="also read what the page sends to the chatbot itself (headers, bodies, addresses)")
     args = parser.parse_args(argv)
     output = Path(args.output)
 
@@ -309,7 +318,7 @@ def main(argv=None):
         return 1
 
     own_sites = {site_of(address) for address in [args.site, *args.also]}
-    rows = compare(logs, own_sites, trackers, api_logs, devices)
+    rows = compare(logs, own_sites, trackers, api_logs, devices, args.first_party)
 
     output.mkdir(parents=True, exist_ok=True)
     (output / "which_detail.csv").unlink(missing_ok=True)  # belonged to an earlier run
@@ -329,6 +338,7 @@ def main(argv=None):
         "device_detail_sites": detail_sites,
         "feature_logs": any(api_logs),
         "device_logs": any(devices.values()),
+        "first_party": args.first_party,
     }
     (output / "about.json").write_text(json.dumps(about, indent=2), encoding="utf-8")
 

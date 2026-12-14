@@ -1,0 +1,619 @@
+{
+ "name": "Meta AI",
+ "chatbot": "www.meta.ai",
+ "date": "2026-12-14",
+ "windows": {
+  "A": "Chrome",
+  "B": "Chrome again",
+  "C": "Firefox",
+  "D": "other screen",
+  "E": "New York time"
+ },
+ "requests": {
+  "A": 113,
+  "B": 113,
+  "C": 188,
+  "D": 184,
+  "E": 184
+ },
+ "first_party": true,
+ "counts": {
+  "ghost ID": 1,
+  "device details sent": 1,
+  "one-time ID": 69,
+  "setting": 2
+ },
+ "outside_sites": [
+  "facebook.com",
+  "instagram.com",
+  "meta.com"
+ ],
+ "ids": [
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "__rd\u2026 (62)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "-wwg\u2026 (24)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "7Rkm\u2026 (33)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "ATo9\u2026 (358)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "AToH\u2026 (334)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "ATpl\u2026 (334)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "ATq4\u2026 (358)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "ATqB\u2026 (334)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "ATqm\u2026 (358)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "QJ7A\u2026 (37)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "Wm5W\u2026 (86)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "jXBE\u2026 (86)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "tgwg\u2026 (24)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "zQwg\u2026 (24)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0588\u2026 (36)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0A1B\u2026 (36)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "11A4\u2026 (36)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "5wKx\u2026 (24)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "A19B\u2026 (23)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "ATo9\u2026 (358)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "AToL\u2026 (382)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "AToO\u2026 (382)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "ATq4\u2026 (358)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "ATqm\u2026 (358)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "ATrf\u2026 (382)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "BQvZ\u2026 (24)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "NCZT\u2026 (18)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "NKiX\u2026 (16)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "SdXO\u2026 (8)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "cttq\u2026 (9)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "v9AR\u2026 (61)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "v9u1\u2026 (37)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "-gwg\u2026 (24)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "09b4\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "2943\u2026 (32)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "2a2a\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "4fe3\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "6692\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "66ec\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "712f\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "80b4\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "83c5\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "983d\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "988b\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "ATop\u2026 (322)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "ATrm\u2026 (322)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "ATrw\u2026 (322)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "Q_6h\u2026 (99)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "Q_6h\u2026 (99)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "Q_6h\u2026 (99)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "b277\u2026 (40)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "d024\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "dura\u2026 (12)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "ed51\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "fa52\u2026 (36)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "opac\u2026 (9)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "tgwg\u2026 (24)"
+  },
+  {
+   "site": "meta.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "zAwg\u2026 (24)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "2CWb\u2026 (32)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "AToL\u2026 (382)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "AToO\u2026 (382)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "ATop\u2026 (322)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "ATrf\u2026 (382)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "ATrm\u2026 (322)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "ATrw\u2026 (322)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "Dagk\u2026 (46)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "INBk\u2026 (8)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "MHkl\u2026 (48)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "NHMD\u2026 (30)"
+  },
+  {
+   "site": "meta.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "uPHy\u2026 (86)"
+  },
+  {
+   "site": "facebook.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "18-J\u2026 (11)"
+  },
+  {
+   "site": "instagram.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "14-D\u2026 (11)"
+  }
+ ],
+ "details": [
+  {
+   "site": "meta.ai",
+   "label": "screen 1280x720",
+   "pattern": "AB--E"
+  }
+ ],
+ "ghost_sites": [
+  "meta.ai"
+ ]
+}

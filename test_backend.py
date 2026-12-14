@@ -146,6 +146,26 @@ class WithoutFeatureLogs(unittest.TestCase):
         self.assertEqual(rows["Hw8Ks2Lp0Qn4Zt6X"]["verdict"], "setting")
 
 
+class FirstParty(unittest.TestCase):
+    def test_a_device_code_sent_to_the_chatbot_itself_is_found_with_first_party(self):
+        # paskn on #9, Dec 14: first-party fingerprinting counts too.
+        with tempfile.TemporaryDirectory() as folder:
+            result = run("--first-party", "--output", folder)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            with (Path(folder) / "result.csv").open(encoding="utf-8", newline="") as file:
+                rows = {row["value"]: row for row in csv.DictReader(file)}
+            about = json.loads((Path(folder) / "about.json").read_text())
+        row = rows["Fp1sT9pArTy4Hk2W"]
+        self.assertEqual((row["site"], row["where"], row["verdict"]), ("chat.example", "sent to the chatbot", "ghost ID"))
+        self.assertTrue(about["first_party"])
+
+    def test_without_first_party_it_is_not_read(self):
+        with tempfile.TemporaryDirectory() as folder:
+            run("--output", folder)
+            values = (Path(folder) / "result.csv").read_text(encoding="utf-8")
+        self.assertNotIn("Fp1sT9pArTy4Hk2W", values)
+
+
 class Errors(unittest.TestCase):
     def test_a_missing_log_gives_a_clear_message(self):
         result = run("--a", "data/does_not_exist.har")

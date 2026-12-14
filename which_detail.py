@@ -39,13 +39,15 @@ def main(argv=None):
     parser.add_argument("--also", action="append", default=[], help="another address the chatbot owns")
     parser.add_argument("--logs", default=str(REAL), help="folder with visit_D.har and visit_E.har")
     parser.add_argument("--output", default=str(OUTPUT), help="folder with result.csv; which_detail.csv goes here")
+    parser.add_argument("--first-party", action="store_true", help="as for backend.py")
     args = parser.parse_args(argv)
     output, logs = Path(args.output), Path(args.logs)
     try:
         with (output / "result.csv").open(encoding="utf-8", newline="") as file:
             ghosts = [row for row in csv.DictReader(file) if row["verdict"] in ("ghost ID", "possible ghost ID")]
         seen = {name: ids_by_site(json.loads((logs / f"visit_{name}.har").read_text(encoding="utf-8")),
-                                  {site_of(a) for a in [args.site, *args.also]}) for name in "DE"}
+                                  {site_of(a) for a in [args.site, *args.also]}, args.first_party)
+                for name in "DE"}
     except (OSError, json.JSONDecodeError) as error:
         print(f"Could not read a file: {error}. Run collect.py with --all --vary and backend.py first.")
         return 1

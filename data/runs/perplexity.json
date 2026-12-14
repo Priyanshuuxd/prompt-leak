@@ -1,0 +1,6292 @@
+{
+ "name": "Perplexity",
+ "chatbot": "www.perplexity.ai",
+ "date": "2026-12-14",
+ "windows": {
+  "A": "Chrome",
+  "B": "Chrome again",
+  "C": "Firefox",
+  "D": "other screen",
+  "E": "New York time"
+ },
+ "requests": {
+  "A": 1176,
+  "B": 1276,
+  "C": 601,
+  "D": 1403,
+  "E": 1612
+ },
+ "first_party": true,
+ "counts": {
+  "ghost ID": 370,
+  "possible ghost ID": 5,
+  "device details sent": 1,
+  "one-time ID": 11918,
+  "setting": 6
+ },
+ "outside_sites": [
+  "browser-intake-datadoghq.com",
+  "eppo.cloud",
+  "google.com"
+ ],
+ "ids": [
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "-H55\u2026 (44)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "-JRz\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "-MpQ\u2026 (120)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "-U2d\u2026 (70)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "0-Fp\u2026 (76)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "0D2S\u2026 (50)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "0Er4\u2026 (100)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "0T7M\u2026 (65)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "0Thf\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "0ZT4\u2026 (31)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "0mFB\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "0ztt\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "147b\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "1Cyd\u2026 (25)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "1Kl-\u2026 (28)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "1ONv\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "1goA\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "1h9D\u2026 (71)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "1nMP\u2026 (148)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "29Ht\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "2AWa\u2026 (25)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "2FL3\u2026 (135)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "2SN3\u2026 (51)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "2SpU\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "2f2f\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "32Ue\u2026 (68)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "33ST\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "377Z\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "3I3L\u2026 (68)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "3jjB\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "3uf-\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "41Rt\u2026 (17)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "4ByJ\u2026 (59)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "4EYh\u2026 (35)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "4H2H\u2026 (26)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "4J9b\u2026 (83)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "4ZM0\u2026 (111)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "4j10\u2026 (75)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "4pod\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "4tAD\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "54E-\u2026 (60)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "5AnV\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "5Lhc\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "5YTI\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "5bfm\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "5ceD\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "5nIx\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "6304\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "67lA\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "6EPW\u2026 (85)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "6SiK\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "6V2g\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "6p32\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "6tah\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "7AcH\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "7JOb\u2026 (42)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "7NwB\u2026 (74)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "7QiC\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "7RCP\u2026 (31)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "7S13\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "7jgB\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "7kht\u2026 (60)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "7teC\u2026 (42)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "80Xd\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "8AiH\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "8JLX\u2026 (72)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "8ekk\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "8nOb\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "8rwW\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "8ufb\u2026 (48)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "8wXV\u2026 (116)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "986o\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "9CxG\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "9N1U\u2026 (17)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "9NPE\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "9Yof\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "9aYY\u2026 (73)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "9cnW\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "9iMJ\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "9jgF\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "9nWE\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "A3FJ\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "AOfS\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "AP0z\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "APcC\u2026 (50)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "AXQn\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Acny\u2026 (83)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "BDLO\u2026 (61)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "BEB-\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "BF--\u2026 (110)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "BNQ9\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "BO1v\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Bbb-\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "BhMp\u2026 (39)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Bvr6\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "BzOj\u2026 (101)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "CPaw\u2026 (67)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "D2dj\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "D4hQ\u2026 (58)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "D9Hg\u2026 (77)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "DDtF\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Dj1t\u2026 (57)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Drtv\u2026 (63)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "E1L1\u2026 (111)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "E3Gs\u2026 (55)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "EGW9\u2026 (127)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "EX6O\u2026 (30)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "EZek\u2026 (49)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Ehg1\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "EiLF\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Ej1Q\u2026 (49)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ErLk\u2026 (35)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "F7np\u2026 (55)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "FEbe\u2026 (76)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "FFHC\u2026 (45)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "FOxL\u2026 (17)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "FU27\u2026 (18)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "FWHy\u2026 (53)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "FaSw\u2026 (47)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Fdyv\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "G0N5\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "G3ls\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "GEtB\u2026 (30)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "GRkb\u2026 (41)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "GY0-\u2026 (63)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Gbc3\u2026 (39)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "GoPz\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "H7VA\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "HedW\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Hk4o\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "I9or\u2026 (66)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "IQ6m\u2026 (26)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Iaio\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "J5He\u2026 (17)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "JC2o\u2026 (26)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "JhB8\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Jk57\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "JthN\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "K1B4\u2026 (42)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "K8PN\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "K9LY\u2026 (55)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "KRMh\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "KVtQ\u2026 (38)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "KoSs\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Kuf5\u2026 (90)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Kzuf\u2026 (72)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "LDMf\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "LDkc\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "LLQy\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "La7p\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "LoTB\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "LomQ\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "LrnL\u2026 (113)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "MMO7\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "MSv0\u2026 (45)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "MTse\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "MukN\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Mwl0\u2026 (111)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "NHDD\u2026 (51)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "NJO-\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "NQgZ\u2026 (38)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "NRF4\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "NzA6\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "O09b\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "O6yi\u2026 (102)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "ON7V\u2026 (44)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ORG8\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "OsOb\u2026 (92)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "PA5z\u2026 (57)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "PECU\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "PVEH\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Pe24\u2026 (30)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "PlUW\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "PsvV\u2026 (50)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "PupV\u2026 (80)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "PymK\u2026 (61)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Q0nr\u2026 (52)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Q3oK\u2026 (78)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Q9Lh\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "QBe8\u2026 (52)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "QWUn\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "QeTl\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Qlti\u2026 (41)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "QpiD\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "R7Yx\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "RAIl\u2026 (50)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "RR4f\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "RUkn\u2026 (196)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "RZ6f\u2026 (72)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Rafa\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Repb\u2026 (95)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "RjUd\u2026 (25)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Rl8T\u2026 (35)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "S52k\u2026 (57)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "SWCv\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "SWzH\u2026 (56)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "SbQY\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "SidO\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "SwLx\u2026 (28)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Sx8d\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "SyVw\u2026 (57)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "T-ZB\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "TDJR\u2026 (72)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "TVCB\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "U396\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "U3xC\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "U9zB\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ULBA\u2026 (30)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "URNw\u2026 (42)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "UhhV\u2026 (78)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Ujdz\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "V5Dp\u2026 (67)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "VGWu\u2026 (59)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "VvpW\u2026 (62)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "W-kD\u2026 (87)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "WDiR\u2026 (31)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "WEPk\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "WFgQ\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "WJZJ\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "WKak\u2026 (26)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "WOxn\u2026 (30)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "WPMJ\u2026 (50)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "WRiT\u2026 (38)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "WgEM\u2026 (49)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Wule\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "X3S5\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "X549\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "XJLZ\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "XWPd\u2026 (79)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Xlbi\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Xw8B\u2026 (39)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "YB7D\u2026 (96)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "YEnn\u2026 (56)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "YXPF\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "YipD\u2026 (67)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Z-6Q\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "Z9su\u2026 (60)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ZZri\u2026 (18)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ZysP\u2026 (95)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "a4b0\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "aCbb\u2026 (58)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "aTA5\u2026 (55)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "awQs\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ax5Z\u2026 (39)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "b7WF\u2026 (97)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "bJAC\u2026 (47)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "bPlW\u2026 (77)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "bXzt\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "bZfO\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "bjWO\u2026 (99)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "bl8v\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "c03-\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "cAr8\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "caNh\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "cd8O\u2026 (23)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ciGr\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "cvW4\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "d0ZA\u2026 (18)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "d2tz\u2026 (31)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "dCP5\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "dVzZ\u2026 (43)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "dWBA\u2026 (47)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "dZ0Y\u2026 (74)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "dd83\u2026 (59)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "dy9Q\u2026 (44)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "e5tP\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "eXuQ\u2026 (17)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "el6d\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "fJ2R\u2026 (28)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "fXrK\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "fnK3\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "g81G\u2026 (87)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "g8lZ\u2026 (23)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "g9xP\u2026 (89)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "gFPG\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "gMO0\u2026 (120)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "gOrT\u2026 (45)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "gZmy\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "h-R6\u2026 (68)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "h4gT\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "h8Pt\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "hAw1\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "hGtI\u2026 (28)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "hOFV\u2026 (53)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "hYoS\u2026 (28)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "htsI\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "iKVg\u2026 (43)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "iR78\u2026 (57)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "iTX6\u2026 (63)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ih3U\u2026 (45)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "iuyY\u2026 (26)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ivaX\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "jdAG\u2026 (18)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "jdkC\u2026 (88)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "jfoU\u2026 (23)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "jgyp\u2026 (49)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "jlev\u2026 (50)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "k0Kk\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "k8Z0\u2026 (50)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "kBLd\u2026 (38)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "kcY7\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "kreo\u2026 (136)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "krj3\u2026 (90)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "kx1c\u2026 (35)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "lbHT\u2026 (74)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "llin\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "mHpy\u2026 (41)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "mOza\u2026 (81)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "mT9M\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "mpsV\u2026 (63)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "nA9p\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "nAnz\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ngZW\u2026 (46)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "nuba\u2026 (56)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "o-YD\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "o7pJ\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "oKD7\u2026 (43)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "oXKT\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "oYJi\u2026 (23)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "obrv\u2026 (50)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ofKG\u2026 (47)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "orht\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "p51P\u2026 (17)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "pGkI\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "pIis\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "pP90\u2026 (101)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "pVhj\u2026 (43)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "pXNh\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "ptcE\u2026 (51)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "pzfB\u2026 (89)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "rHiA\u2026 (60)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "rR4j\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "rRnc\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "rSTt\u2026 (38)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "rZhS\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "rjeo\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "rx1S\u2026 (67)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "s99z\u2026 (17)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "sCgZ\u2026 (90)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "sFl3\u2026 (88)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "sczA\u2026 (17)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "t68d\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "tIgZ\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "tXOi\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "tdcA\u2026 (62)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "tlYj\u2026 (38)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "try9\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "tuhI\u2026 (25)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "uDjt\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "uRDQ\u2026 (28)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "utvM\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "uxeJ\u2026 (31)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "v0J6\u2026 (46)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "vAUt\u2026 (62)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "vHpy\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "vMg6\u2026 (35)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "vdTm\u2026 (46)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "viaR\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "vn8c\u2026 (98)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "wFGA\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "wHjb\u2026 (78)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "wRrg\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "wnI5\u2026 (44)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "wtiN\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "wvTl\u2026 (35)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "xNej\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "xdcl\u2026 (52)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "yTFs\u2026 (66)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "z3OP\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "zLKk\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "9273\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "_dd_\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "brow\u2026 (34)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "enti\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "timi\u2026 (9)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "013d\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0416\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "061M\u2026 (8)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0K40\u2026 (10)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1K22\u2026 (9)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "21fb\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "2HJ3\u2026 (9)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "2a3a\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "2b43\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "2fe1\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "312b\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "421M\u2026 (9)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "46I6\u2026 (9)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "4J2J\u2026 (9)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "4aac\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "50UA\u2026 (10)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "5151\u2026 (8)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "52K6\u2026 (9)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "560c\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "56HM\u2026 (9)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "5K54\u2026 (8)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "6d54\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "70d5\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "7f05\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "89ed\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "904c\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "9cf4\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "9e8b\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "CRsR\u2026 (10)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "F051\u2026 (9)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "H5H1\u2026 (9)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "J211\u2026 (9)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "JJ1H\u2026 (8)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "L52H\u2026 (10)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "M3I2\u2026 (12)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "M3MJ\u2026 (8)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "M676\u2026 (12)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "MMJJ\u2026 (12)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "MMKJ\u2026 (8)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "OIJM\u2026 (8)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "_zrf\u2026 (10)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "a301\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "c33c\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "cac5\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "cd33\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "d718\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "dfd7\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "e19b\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "ecca\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "ed55\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "f5ef\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "f754\u2026 (36)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "p14H\u2026 (8)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "s176\u2026 (10)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "zH1I\u2026 (11)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "06VS\u2026 (33)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0a04\u2026 (64)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "7az3\u2026 (11)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "7faf\u2026 (32)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "DM-f\u2026 (43)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "Dj6L\u2026 (43)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "Q87X\u2026 (9)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "V-8i\u2026 (43)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "WeAA\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "XhkG\u2026 (43)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "a8dd\u2026 (32)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "ceYq\u2026 (34)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "l6FE\u2026 (28)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "o3Yv\u2026 (14)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "oaut\u2026 (15)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "uXvb\u2026 (31)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "-CXZ\u2026 (51)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "-MQd\u2026 (100)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "-T3M\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "-Tli\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "-V0W\u2026 (34)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "-VS9\u2026 (241)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "-Xc9\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "-emM\u2026 (58)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "-k5s\u2026 (168)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "-lz0\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "-rS-\u2026 (18)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "-ru9\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "-uLT\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "-vM3\u2026 (63)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "-wUi\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "006f\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "00lb\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "019W\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "01hP\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "02Di\u2026 (45)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "02Di\u2026 (45)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "02Di\u2026 (45)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "02Qm\u2026 (58)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "03lj\u2026 (23)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "04To\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "04Wa\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "04Wm\u2026 (87)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "05Rl\u2026 (25)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "05YN\u2026 (38)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "05Z1\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "05ss\u2026 (106)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "06VS\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0773\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "078r\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "07_w\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "07tU\u2026 (111)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "084c\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "087c\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0929\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0A9f\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0AK8\u2026 (38)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0Agy\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0AkV\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0Ano\u2026 (50)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0Be3\u2026 (25)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0C0J\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0C1x\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0CLG\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0C_u\u2026 (66)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0Ceh\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0D5C\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0DCO\u2026 (111)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0Dmr\u2026 (35)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0Dtr\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0EPB\u2026 (65)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0FJL\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0G3F\u2026 (25)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0G5E\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0GUv\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0GY_\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "0HJY\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0Hfy\u2026 (28)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0Icl\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0Ji6\u2026 (46)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0Jih\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0K06\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0K7q\u2026 (97)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0KMT\u2026 (48)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0KXL\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0MTM\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0NIG\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0NIi\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0NRz\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0OOj\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0Oc1\u2026 (48)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0PbC\u2026 (65)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0Pm8\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0QJ3\u2026 (53)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0QKy\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0Qb7\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0Qho\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0RFJ\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0RHj\u2026 (124)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0RdH\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0SHC\u2026 (45)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0SMg\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0SXt\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0SZS\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0Sqn\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0TFp\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0TU1\u2026 (30)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0Ta1\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0TdZ\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0Tv8\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0V73\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0VDd\u2026 (26)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0VMm\u2026 (26)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0VeB\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0Wdv\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0Wha\u2026 (41)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0XHd\u2026 (113)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0XQ1\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0XSc\u2026 (41)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0Xd1\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0Xwo\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0Y0I\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0YZZ\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0YyH\u2026 (25)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0ZNC\u2026 (62)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0ZOT\u2026 (23)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0Zbn\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0Zyk\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0_UJ\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0_ch\u2026 (34)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0an7\u2026 (63)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0azs\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0bBK\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0bMG\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0bb6\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0bq6\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0bub\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0cDH\u2026 (30)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0cDT\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0cJt\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0ca7\u2026 (49)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0ccd\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0cwd\u2026 (17)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0eAQ\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0eMy\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0ea8\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0f53\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0fJG\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0fNs\u2026 (43)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0fhg\u2026 (30)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0g9U\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0i0j\u2026 (55)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0j1g\u2026 (77)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0j1y\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0jqt\u2026 (61)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0k6V\u2026 (96)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0kLj\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0krI\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0l0V\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0lHw\u2026 (39)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0lVS\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0l_7\u2026 (108)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0lv3\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0mKv\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0mOQ\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0n6V\u2026 (77)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0ncY\u2026 (52)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0njc\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0nrh\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0o4i\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0p7c\u2026 (62)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0pAC\u2026 (27)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0pax\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0pn3\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0pwC\u2026 (51)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0qaQ\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0qp5\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0qpN\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0r1w\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0rV8\u2026 (71)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0ssF\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0uHM\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0vBO\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0vEw\u2026 (39)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0vWX\u2026 (39)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0v_t\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0xKn\u2026 (51)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0xV1\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0xVa\u2026 (56)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0xdx\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "0xjv\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0y4G\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0yMU\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0yVV\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0yZd\u2026 (47)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0ywT\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "0z3p\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0z68\u2026 (54)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0zPI\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0zZa\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-00\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-01\u2026 (90)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-02\u2026 (30)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-03\u2026 (89)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-04\u2026 (28)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-04\u2026 (18)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-04\u2026 (18)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-06\u2026 (49)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-07\u2026 (61)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-08\u2026 (102)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-08\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-09\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0C\u2026 (30)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-0C\u2026 (49)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-0C\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-0E\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-0F\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-0G\u2026 (118)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0H\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-0J\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-0J\u2026 (33)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0K\u2026 (46)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-0Q\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0S\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0S\u2026 (60)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0U\u2026 (118)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0X\u2026 (36)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-0Y\u2026 (51)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-0Y\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-0Z\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0b\u2026 (52)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0f\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-0j\u2026 (101)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0o\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-0p\u2026 (47)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0q\u2026 (25)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0s\u2026 (59)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0y\u2026 (31)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-0y\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-0z\u2026 (49)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-17\u2026 (16)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-17\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-1D\u2026 (119)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1E\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-1E\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1F\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1G\u2026 (100)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-1I\u2026 (46)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-1I\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-1T\u2026 (18)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-1W\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1X\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-1Z\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-1_\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1a\u2026 (77)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-1c\u2026 (108)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-1d\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-1d\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-1i\u2026 (11)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1j\u2026 (44)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-1k\u2026 (37)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-1k\u2026 (15)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-1l\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-1m\u2026 (83)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1m\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1p\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-1p\u2026 (44)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1r\u2026 (38)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-1r\u2026 (30)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1r\u2026 (69)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-1s\u2026 (14)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1s\u2026 (55)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-1s\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1x\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-1z\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-20\u2026 (106)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-22\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-22\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-25\u2026 (35)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-25\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-25\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-25\u2026 (40)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-25\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-27\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2D\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2F\u2026 (34)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2F\u2026 (18)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2I\u2026 (44)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2K\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2L\u2026 (49)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-2L\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2N\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2O\u2026 (25)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2P\u2026 (107)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2P\u2026 (10)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2R\u2026 (67)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2T\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2X\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2Y\u2026 (26)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2Y\u2026 (82)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2a\u2026 (13)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2c\u2026 (22)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2f\u2026 (44)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2h\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2j\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2m\u2026 (20)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2n\u2026 (83)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2q\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2r\u2026 (29)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2s\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2t\u2026 (32)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-2t\u2026 (97)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2w\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2x\u2026 (76)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2x\u2026 (28)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-2y\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2y\u2026 (78)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-2y\u2026 (39)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-32\u2026 (41)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-34\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-39\u2026 (120)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-39\u2026 (19)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3B\u2026 (21)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3B\u2026 (26)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-3B\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-3B\u2026 (89)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3F\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3H\u2026 (107)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-3S\u2026 (99)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "1-3T\u2026 (25)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-3U\u2026 (128)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-3W\u2026 (110)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-3X\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3Y\u2026 (123)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3Z\u2026 (24)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3Z\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3_\u2026 (110)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3b\u2026 (12)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3f\u2026 (9)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3f\u2026 (8)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-3g\u2026 (130)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3g\u2026 (26)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3i\u2026 (44)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "1-3k\u2026 (41)"
+  },
+  {
+   "site": "perplexity.ai",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "1-3l\u2026 (56)"
+  },
+  {
+   "site": "browser-intake-datadoghq.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "pub4\u2026 (35)"
+  },
+  {
+   "site": "eppo.cloud",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "ZWg9\u2026 (43)"
+  },
+  {
+   "site": "eppo.cloud",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "a2yU\u2026 (32)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "6024\u2026 (44)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "coop\u2026 (37)"
+  },
+  {
+   "site": "google.com",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "dd7d\u2026 (32)"
+  }
+ ],
+ "details": [
+  {
+   "site": "perplexity.ai",
+   "label": "screen 1366x768",
+   "pattern": "--C--"
+  }
+ ],
+ "ghost_sites": [
+  "perplexity.ai"
+ ]
+}

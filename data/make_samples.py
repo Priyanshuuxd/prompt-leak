@@ -25,6 +25,9 @@ def har(fp, dc, session, ref, visitor, request_id, device_cookie, gpu, bundle, r
               answer_headers={"Set-Cookie": "cycle=1797262518212~aHR0cHM6Ly9jaGF0LmV4YW1wbGUv; Max-Age=600"} if "UHD" in gpu else {}),
         # A load-balancer cookie: both Chromium windows hit the same server machine (copilot.com, Dec 14).
         entry("https://api.chat.example/hello", answer_headers={"Set-Cookie": "ASLBSA=0003482c8e1f7a9b" if "UHD" in gpu else "ASLBSA=0007d51e2c4a9f30"}),
+        # The chatbot's own script sends a device code home in a header: same in both Chromium windows.
+        entry("https://api.chat.example/telemetry", "POST",
+              headers={"X-Device-Hash": "Fp1sT9pArTy4Hk2W" if "UHD" in gpu else "Fp1sT0fFoxX7Rq3N"}),
         entry("https://www.googletagmanager.com/gtm.js?id=GTM-K7XQ2PL"),
         entry(f"https://fp.adnet-example.test/collect?fpid={fp}&ev=pageview", headers={"Referer": "https://chat.example/"}),
         entry("https://fp.adnet-example.test/beacon", "POST", body=json.dumps({"device": fp, "screen": "1920x1080"})),

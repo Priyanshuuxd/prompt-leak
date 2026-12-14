@@ -1,0 +1,451 @@
+{
+ "name": "Gemini",
+ "chatbot": "gemini.google.com",
+ "date": "2026-12-14",
+ "windows": {
+  "A": "Chrome",
+  "B": "Chrome again",
+  "C": "Firefox",
+  "D": "other screen",
+  "E": "New York time"
+ },
+ "requests": {
+  "A": 147,
+  "B": 144,
+  "C": 149,
+  "D": 146,
+  "E": 147
+ },
+ "first_party": true,
+ "counts": {
+  "ghost ID": 4,
+  "possible ghost ID": 26,
+  "one-time ID": 22
+ },
+ "outside_sites": [
+  "gstatic.com"
+ ],
+ "ids": [
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "clie\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "gene\u2026 (12)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "AA2Y\u2026 (34)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "ghost ID",
+   "pattern": "AB-DE",
+   "value": "EGa3\u2026 (11)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "14-J\u2026 (11)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22CN\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22GP\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22I4\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22K4\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22aP\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22cY\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22ge\u2026 (9)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22ku\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22mK\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22o3\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22ot\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "22pe\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "AIza\u2026 (39)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "AIza\u2026 (39)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "boq_\u2026 (32)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "br1a\u2026 (20)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "cf41\u2026 (16)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "Hhy3\u2026 (716)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "N_V9\u2026 (11)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "bef1\u2026 (16)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "d_lo\u2026 (8)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "d_wi\u2026 (8)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "daaO\u2026 (438)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "f8ec\u2026 (16)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "web-\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "22AF\u2026 (104)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "22AF\u2026 (104)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "22AF\u2026 (104)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "4D16\u2026 (36)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "64IW\u2026 (11)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "B87C\u2026 (36)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "C171\u2026 (36)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "CAMS\u2026 (1228)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "CAMS\u2026 (1235)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "CAMS\u2026 (1240)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "CoYC\u2026 (354)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "CoYC\u2026 (354)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "CoYC\u2026 (354)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "CoYC\u2026 (354)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "CoYC\u2026 (354)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "CoYC\u2026 (354)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "CoYC\u2026 (354)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "I5mS\u2026 (8)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "og-2\u2026 (39)"
+  },
+  {
+   "site": "google.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "sBIg\u2026 (23)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "AA2Y\u2026 (34)"
+  },
+  {
+   "site": "gstatic.com",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "xM_J\u2026 (11)"
+  }
+ ],
+ "details": [],
+ "ghost_sites": [
+  "google.com",
+  "gstatic.com"
+ ]
+}

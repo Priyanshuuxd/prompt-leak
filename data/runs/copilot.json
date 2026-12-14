@@ -1,0 +1,2064 @@
+{
+ "name": "Copilot",
+ "chatbot": "copilot.microsoft.com",
+ "date": "2026-12-14",
+ "windows": {
+  "A": "Chrome",
+  "B": "Chrome again",
+  "C": "Firefox",
+  "D": "other screen",
+  "E": "New York time"
+ },
+ "requests": {
+  "A": 52,
+  "B": 53,
+  "C": 53,
+  "D": 53,
+  "E": 53
+ },
+ "first_party": true,
+ "counts": {
+  "ghost ID": 4,
+  "possible ghost ID": 1,
+  "device details sent": 2,
+  "one-time ID": 83,
+  "setting": 164
+ },
+ "outside_sites": [
+  "clarity.ms",
+  "office.net"
+ ],
+ "ids": [
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB--E",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB---",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB---",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "ghost ID",
+   "pattern": "AB---",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "clarity.ms",
+   "owner": "outside",
+   "where": "came back",
+   "verdict": "possible ghost ID",
+   "pattern": "ABCDE",
+   "value": "a449\u2026 (36)"
+  },
+  {
+   "site": "copilot.com",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "66df\u2026 (36)"
+  },
+  {
+   "site": "copilot.com",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "a944\u2026 (36)"
+  },
+  {
+   "site": "copilot.com",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "aa5d\u2026 (36)"
+  },
+  {
+   "site": "copilot.com",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "c7e2\u2026 (36)"
+  },
+  {
+   "site": "copilot.com",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "d45e\u2026 (36)"
+  },
+  {
+   "site": "copilot.com",
+   "owner": "chatbot",
+   "where": "came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "e54d\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "0202\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "0FoL\u2026 (8)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "200a\u2026 (32)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "3de4\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "4463\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "4a09\u2026 (64)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "5678\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "5ff4\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "66df\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "6d56\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "78e0\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "8360\u2026 (32)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "8b76\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "HfmA\u2026 (18)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "O1bl\u2026 (22)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A-C--",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CD-",
+   "value": "P-E-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B-D-",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A-C-E",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A-CD-",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B-DE",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A-C--",
+   "value": "P-E-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B-DE",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B-D-",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A-C-E",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A-CD-",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B--E",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A-CDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A--DE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-BC--",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-BC-E",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A--D-",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--CDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "PbaN\u2026 (13)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "RfP6\u2026 (21)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "a10d\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "a944\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "aa5d\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "af2b\u2026 (64)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "b4e8\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "c027\u2026 (64)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "d253\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "e35f\u2026 (32)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "e3ff\u2026 (32)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "A----",
+   "value": "e955\u2026 (32)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "e9da\u2026 (36)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot and came back",
+   "verdict": "one-time ID",
+   "pattern": "--C--",
+   "value": "f461\u2026 (32)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "one-time ID",
+   "pattern": "-B---",
+   "value": "jfjV\u2026 (18)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "1DS-\u2026 (12)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "1DS-\u2026 (12)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (14)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-D-\u2026 (14)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-E-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-E-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-E-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-E-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-E-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-E-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (19)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (18)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABC-E",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (16)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (15)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (13)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (14)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (13)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (14)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "P-R-\u2026 (14)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "aa86\u2026 (32)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "aa86\u2026 (74)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "b8ff\u2026 (32)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "b8ff\u2026 (74)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "cc-2\u2026 (17)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "clie\u2026 (30)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "eba1\u2026 (32)"
+  },
+  {
+   "site": "microsoft.com",
+   "owner": "chatbot",
+   "where": "sent to the chatbot",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "eba1\u2026 (74)"
+  },
+  {
+   "site": "office.net",
+   "owner": "outside",
+   "where": "sent",
+   "verdict": "setting",
+   "pattern": "ABCDE",
+   "value": "cc-h\u2026 (23)"
+  }
+ ],
+ "details": [
+  {
+   "site": "microsoft.com",
+   "label": "screen 1280x720",
+   "pattern": "AB--E"
+  },
+  {
+   "site": "microsoft.com",
+   "label": "screen 1366x768",
+   "pattern": "--C--"
+  }
+ ],
+ "ghost_sites": [
+  "microsoft.com"
+ ]
+}
