@@ -1,0 +1,5 @@
+name,chatbot,last_run,visits,ghost_ids,reads,receives,outside,note
+ChatGPT,chatgpt.com,7 Dec,3,0,"9 device features in a fresh window: graphics card, screen, time zone, CPU cores, memory",your time zone (sent with your message),none in Chrome,its own deviceId is new in every window
+Copilot,copilot.microsoft.com,14 Dec,5,0,5 device features through Microsoft Clarity,your screen size,Microsoft Clarity,Clarity's app ID is the same for everyone
+Perplexity,perplexity.ai,7 Dec,5,0,device features through its own analytics,your screen size,"Datadog, Google, Eppo, Cloudflare",13 100 one-time codes and no lasting one
+Meta AI,meta.ai,14 Dec,5,0,"7 device features: graphics card, time zone, CPU cores, memory, languages",your window size,"Facebook and Instagram, through a login-check redirect",the redirect happened in 3 of 5 visits
