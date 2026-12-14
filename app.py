@@ -1,9 +1,10 @@
-"""The page. It only reads files (data/runs/*.json, data/hand_check.csv) and computes nothing.
+"""The page. It only reads files (data/runs/*.json, data/hand_check.csv) and computes nothing heavy.
 Each run file is written by snapshot.py; values are cut to 4 characters, so no cookie is stored."""
 import html
 import json
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -12,11 +13,14 @@ DATA = HERE / "data"
 RUNS = DATA / "runs"
 REPO = "https://github.com/Priyanshuuxd/prompt-leak"
 WINDOWS = "ABCDE"
-WINDOW_NAMES = {"A": "Chrome", "B": "Chrome again", "C": "Firefox", "D": "other screen", "E": "New York time"}
+WIN = {"A": "Chrome", "B": "Chrome again", "C": "Firefox", "D": "big screen", "E": "New York time"}
 ORDER = ["ChatGPT", "Copilot", "Perplexity", "Meta AI", "Gemini"]
 
 FOG, PAPER, INK, MUTED, LINE = "#E8ECF1", "#F7F9FB", "#0E1A2B", "#56667A", "#C9D2DC"
-GHOST, SAME, FORGOT = "#E2552D", "#C98A1B", "#AEB8C4"
+STRONG, WEAK, SAME, FORGOT = "#E2552D", "#F3B19C", "#C98A1B", "#B7C1CC"
+CLASSES = ["strong suspect", "weak suspect", "same everywhere", "forgot you"]
+COLORS = [STRONG, WEAK, SAME, FORGOT]
+STRONG_PATTERN = "AB-DE"  # follows the device through a new screen and a new time zone, but not into Firefox
 
 st.set_page_config(page_title="Ghost ID", page_icon="👻", layout="wide")
 st.markdown(f"""
@@ -24,30 +28,28 @@ st.markdown(f"""
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600;700&display=swap');
 .stApp {{ background:{FOG}; color:{INK}; }}
 header[data-testid="stHeader"] {{ background: transparent; }}
-.block-container {{ max-width: 1180px; padding-top: 2rem; }}
+.block-container {{ max-width: 1240px; padding-top: 1.6rem; }}
 html, body, .stApp, p, li, label, .stMarkdown {{ font-family: 'Public Sans', sans-serif; }}
-.d {{ font-family:'Archivo',sans-serif; font-stretch:75%; letter-spacing:-0.01em; color:{INK}; }}
-.hero h1 {{ font-family:'Archivo',sans-serif; font-stretch:75%; font-size:clamp(2.4rem,5vw,4.2rem); font-weight:850;
-           line-height:0.98; margin:0 0 1.2rem 0; max-width:17ch; color:{INK}; }}
-.sec {{ font-family:'Archivo',sans-serif; font-stretch:75%; font-weight:800; font-size:2rem; margin:2.8rem 0 0.8rem 0; color:{INK}; }}
-.legend {{ display:flex; gap:22px; flex-wrap:wrap; font-size:0.95rem; color:{INK}; margin:0.4rem 0 1rem 0; }}
-.legend span {{ display:inline-flex; align-items:center; gap:8px; }}
-.row {{ display:grid; grid-template-columns: 11rem 1fr 9rem; gap:18px; align-items:center; background:{PAPER};
-        border:1px solid {LINE}; border-radius:6px; padding:14px 18px; margin-bottom:10px; }}
-.row h3 {{ font-family:'Archivo',sans-serif; font-stretch:75%; font-weight:800; font-size:1.5rem; margin:0; color:{INK}; }}
-.row .where {{ color:{MUTED}; font-size:0.8rem; margin-top:2px; }}
-.num {{ font-family:'Archivo',sans-serif; font-stretch:62%; font-weight:900; font-size:3.4rem; line-height:0.9; text-align:right; }}
-.num small {{ display:block; font-family:'Public Sans',sans-serif; font-size:0.78rem; font-weight:600; color:{MUTED}; }}
-.blocked {{ color:{INK}; font-size:0.95rem; }}
-.cards {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }}
-.card {{ background:{PAPER}; border:1px solid {LINE}; border-radius:6px; padding:16px; }}
-.card h4 {{ font-family:'Archivo',sans-serif; font-stretch:75%; font-weight:800; font-size:1.25rem; margin:10px 0 6px 0; color:{INK}; }}
-.card p {{ font-size:0.88rem; margin:0 0 8px 0; color:{INK}; }}
-.card .test {{ color:{MUTED}; font-size:0.82rem; border-top:1px solid {LINE}; padding-top:8px; margin:0; }}
-.badges {{ display:flex; gap:8px; flex-wrap:wrap; }}
-.badge {{ font-weight:700; font-size:0.85rem; padding:6px 12px; border-radius:4px; }}
-.yes {{ background:#D5EEEA; color:#1E8C7E; }} .no {{ background:#FADBD2; color:{GHOST}; }} .partly {{ background:#E4E8EE; color:{MUTED}; }}
-@media (max-width: 900px) {{ .cards {{ grid-template-columns:1fr 1fr; }} .row {{ grid-template-columns:1fr; }} .num {{ text-align:left; }} }}
+.top {{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:18px; }}
+.top h1 {{ font-family:'Archivo',sans-serif; font-stretch:75%; font-weight:850; font-size:clamp(2rem,4vw,3.3rem);
+          line-height:1; margin:0; color:{INK}; max-width:18ch; }}
+.q {{ font-family:'Archivo',sans-serif; font-stretch:75%; font-weight:800; font-size:1.55rem; margin:2.2rem 0 0.5rem 0; color:{INK}; }}
+.tile {{ background:{PAPER}; border:1px solid {LINE}; border-radius:8px; padding:14px 16px 12px 16px; height:100%; }}
+.tile.hot {{ border-color:{STRONG}; box-shadow: inset 0 4px 0 {STRONG}; }}
+.tile h3 {{ font-family:'Archivo',sans-serif; font-stretch:75%; font-weight:800; font-size:1.3rem; margin:0; color:{INK}; padding:0; }}
+.tile .big {{ font-family:'Archivo',sans-serif; font-stretch:62%; font-weight:900; font-size:4.6rem; line-height:0.95; margin:6px 0 0 0; }}
+.tile .lbl {{ font-size:0.8rem; font-weight:700; color:{MUTED}; margin-bottom:8px; }}
+.tile .src {{ font-size:0.72rem; color:{MUTED}; margin-top:4px; }}
+.legend {{ display:flex; gap:18px; flex-wrap:wrap; font-size:0.85rem; color:{INK}; margin:4px 0 6px 0; }}
+.legend i {{ display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }}
+.hide {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }}
+.hide div {{ background:{PAPER}; border:1px solid {LINE}; border-radius:8px; padding:14px; font-size:0.86rem; }}
+.hide b {{ display:block; font-family:'Archivo',sans-serif; font-stretch:75%; font-size:1.15rem; margin:8px 0 4px 0; }}
+.hide span {{ display:block; color:{MUTED}; font-size:0.78rem; margin-top:4px; }}
+.stat {{ background:{PAPER}; border:1px solid {LINE}; border-radius:8px; padding:14px 16px; }}
+.stat .big {{ font-family:'Archivo',sans-serif; font-stretch:75%; font-weight:850; font-size:2.4rem; line-height:1; }}
+.stat p {{ margin:4px 0 0 0; font-size:0.85rem; color:{MUTED}; }}
+@media (max-width: 900px) {{ .hide {{ grid-template-columns:1fr 1fr; }} }}
 </style>""", unsafe_allow_html=True)
 
 
@@ -55,90 +57,12 @@ def show(markup):
     st.markdown(markup, unsafe_allow_html=True)
 
 
-def dot(color, hollow=False, r=5):
-    fill, stroke = ("none", color) if hollow else (color, color)
-    return f'<svg width="{2*r+4}" height="{2*r+4}"><circle cx="{r+2}" cy="{r+2}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="2"/></svg>'
-
-
-def kind(item):
+def klass(item):
+    if item["verdict"] == "one-time ID" or item["pattern"].count("-") >= 4:
+        return "forgot you"
     if item["verdict"] == "ghost ID":
-        return "candidate"
-    if item["verdict"] in ("setting", "possible ghost ID"):
-        return "same"
-    return "forgot"
-
-
-# ---------- data ----------
-runs = {}
-for path in sorted(RUNS.glob("*.json")):
-    run = json.loads(path.read_text(encoding="utf-8"))
-    runs.setdefault(run["name"].split(" (")[0], []).append(run)
-names = [n for n in ORDER if n in runs] + sorted(n for n in runs if n not in ORDER)
-
-
-def dot_field(run, width=640):
-    """One dot per ID. Grey: forgot you. Amber: the same in every window. Orange ring: a ghost ID candidate."""
-    counts = run.get("counts", {})
-    groups = [("candidate", counts.get("ghost ID", 0), GHOST, True),
-              ("same", counts.get("setting", 0) + counts.get("possible ghost ID", 0), SAME, False),
-              ("forgot", counts.get("one-time ID", 0), FORGOT, False)]
-    step, per_row, cap = 11, width // 11, {"candidate": 60, "same": 60, "forgot": 120}
-    x = y = 0
-    parts = []
-    for label, count, color, hollow in groups:
-        drawn = min(count, cap[label])
-        for _ in range(drawn):
-            if x >= per_row:
-                x, y = 0, y + 1
-            cx, cy = 6 + x * step, 6 + y * step
-            parts.append(f'<circle cx="{cx}" cy="{cy}" r="4" fill="{"none" if hollow else color}" stroke="{color}" stroke-width="1.6"/>')
-            x += 1
-        if count > drawn:
-            if x >= per_row - 6:
-                x, y = 0, y + 1
-            parts.append(f'<text x="{6 + x * step}" y="{10 + y * step}" font-size="11" font-weight="700" fill="{color}" '
-                         f'font-family="Public Sans, sans-serif">+{count - drawn:,}</text>')
-            x += 7
-        if drawn:
-            x, y = 0, y + 1  # each colour starts a new line
-    height = 6 + y * step
-    return f'<svg width="100%" viewBox="0 0 {width} {max(height, 14)}" preserveAspectRatio="xMinYMin meet">{"".join(parts)}</svg>'
-
-
-def threads(run, limit=12):
-    """Every ID seen in more than one window, as a thread across the five windows."""
-    rows = [i for i in run["ids"] if i["verdict"] != "one-time ID" and sum(c != "-" for c in i["pattern"]) > 1]
-    rows.sort(key=lambda i: ({"candidate": 0, "same": 1}.get(kind(i), 2), i["site"]))
-    rows = rows[:limit]
-    left, col, top, rh = 250, 90, 54, 26
-    width, height = left + col * 5 + 90, top + rh * max(len(rows), 1) + 10
-    out = [f'<svg width="100%" viewBox="0 0 {width} {height}" font-family="Public Sans, sans-serif">']
-    for n, w in enumerate(WINDOWS):
-        cx = left + col * n + col // 2
-        out.append(f'<rect x="{cx-16}" y="6" width="32" height="22" rx="3" fill="{PAPER}" stroke="{INK}" stroke-width="1.4"/>'
-                   f'<line x1="{cx-16}" y1="12" x2="{cx+16}" y2="12" stroke="{INK}" stroke-width="1.2"/>'
-                   f'<text x="{cx}" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="{INK}">{w}</text>'
-                   f'<text x="{cx}" y="44" text-anchor="middle" font-size="10" fill="{MUTED}">{WINDOW_NAMES[w]}</text>'
-                   f'<line x1="{cx}" y1="{top-4}" x2="{cx}" y2="{height-4}" stroke="{LINE}" stroke-dasharray="2 4"/>')
-    for r, item in enumerate(rows):
-        y = top + rh * r + rh // 2
-        color = {"candidate": GHOST, "same": SAME}.get(kind(item), FORGOT)
-        seen = [n for n, c in enumerate(item["pattern"]) if c != "-"]
-        label = html.escape(f'{item["site"]}, {item["where"]}')[:38]
-        out.append(f'<text x="0" y="{y+4}" font-size="11.5" fill="{INK}">{label}</text>')
-        for a, b in zip(seen, seen[1:]):
-            out.append(f'<line x1="{left+col*a+col//2}" y1="{y}" x2="{left+col*b+col//2}" y2="{y}" stroke="{color}" stroke-width="3" opacity="0.85"/>')
-        for n in range(5):
-            cx = left + col * n + col // 2
-            if n in seen:
-                out.append(f'<circle cx="{cx}" cy="{y}" r="6" fill="{color}"/>')
-            else:
-                out.append(f'<circle cx="{cx}" cy="{y}" r="5" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>')
-        out.append(f'<text x="{left+col*5+6}" y="{y+4}" font-size="11" fill="{MUTED}">{html.escape(item["value"])}</text>')
-    if not rows:
-        out.append(f'<text x="0" y="{top+16}" font-size="13" fill="{MUTED}">No ID appeared in more than one window.</text>')
-    out.append("</svg>")
-    return "".join(out), len([i for i in run["ids"] if i["verdict"] != "one-time ID" and sum(c != "-" for c in i["pattern"]) > 1])
+        return "strong suspect" if item["pattern"] == STRONG_PATTERN else "weak suspect"
+    return "same everywhere"
 
 
 def day(date):
@@ -148,103 +72,192 @@ def day(date):
         return date
 
 
-# ---------- hero ----------
-def method_picture():
-    w, col = 860, 150
-    out = [f'<svg width="100%" viewBox="0 0 {w} 178" font-family="Public Sans, sans-serif">']
-    for n, win in enumerate(WINDOWS):
-        x = 30 + n * col
-        out.append(f'<rect x="{x}" y="20" width="110" height="74" rx="5" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>'
-                   f'<line x1="{x}" y1="34" x2="{x+110}" y2="34" stroke="{INK}" stroke-width="1.5"/>'
-                   f'<text x="{x+55}" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="{INK}" '
-                   f'font-family="Archivo, sans-serif">{win}</text>'
-                   f'<text x="{x+55}" y="116" text-anchor="middle" font-size="13" fill="{MUTED}">{WINDOW_NAMES[win]}</text>')
-    out.append(f'<path d="M85 124 C 85 168, 235 168, 235 124" fill="none" stroke="{GHOST}" stroke-width="4"/>'
-               f'<text x="160" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="{GHOST}">same code = recognised</text>'
-                              f'<text x="0" y="12" font-size="12" fill="{MUTED}">five brand-new windows, no cookies, one after another</text>')
+# ---------- data ----------
+runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RUNS.glob("*.json"))]
+base = lambda r: r["name"].split(" (")[0]
+runs.sort(key=lambda r: (ORDER.index(base(r)) if base(r) in ORDER else 99, r["name"]))
+measured = [r for r in runs if not r.get("blocked")]
+
+
+def tally(run):
+    counts = {c: 0 for c in CLASSES}
+    for item in run["ids"]:
+        counts[klass(item)] += 1
+    counts["forgot you"] += max(run["counts"].get("one-time ID", 0) - sum(i["verdict"] == "one-time ID" for i in run["ids"]), 0)
+    return counts
+
+
+tallies = {r["name"]: tally(r) for r in measured}
+
+
+def link_svg(run):
+    """Five little windows; lit and joined where a strong suspect was seen."""
+    pattern = STRONG_PATTERN if tallies.get(run["name"], {}).get("strong suspect") else ""
+    out = ['<svg viewBox="0 0 190 46" width="100%">']
+    xs = [6 + n * 37 for n in range(5)]
+    for n, w in enumerate(WINDOWS):
+        lit = bool(pattern) and pattern[n] != "-"
+        out.append(f'<rect x="{xs[n]}" y="4" width="30" height="22" rx="3" fill="{STRONG if lit else PAPER}" '
+                   f'stroke="{STRONG if lit else INK}" stroke-width="1.4"/>'
+                   f'<text x="{xs[n]+15}" y="20" text-anchor="middle" font-size="11" font-weight="700" '
+                   f'fill="{PAPER if lit else INK}" font-family="Public Sans">{w}</text>')
+    if pattern:
+        seen = [n for n, c in enumerate(pattern) if c != "-"]
+        for a, b in zip(seen, seen[1:]):
+            out.append(f'<path d="M{xs[a]+15} 28 Q {(xs[a]+xs[b])/2+15} {44 if b - a > 1 else 38} {xs[b]+15} 28" '
+                       f'fill="none" stroke="{STRONG}" stroke-width="2"/>')
     out.append("</svg>")
     return "".join(out)
 
 
-show('<div class="hero"><h1>Does a chatbot recognise me after I clear my cookies?</h1></div>')
-show(method_picture())
-show(f"""<div class="legend">
-<span>{dot(FORGOT)} forgot you: new code in every window</span>
-<span>{dot(SAME)} same in every window: a fixed code, or tied to your network</span>
-<span>{dot(GHOST, hollow=True)} ghost ID candidate: same in A and B, gone in Firefox</span>
-<span>{dot(GHOST)} confirmed by hand</span></div>""")
+# ---------- top ----------
+strong_total = sum(t["strong suspect"] for t in tallies.values())
+show(f"""<div class="top"><h1>Does a chatbot recognise me after I clear my cookies?</h1>
+<div style="text-align:right"><div style="font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:3.6rem;line-height:1;color:{STRONG}">{strong_total}</div>
+<div style="font-weight:700;color:{MUTED};font-size:0.85rem">strong suspects across {len(runs)} runs<br>0 confirmed yet</div></div></div>""")
 
-# ---------- five chatbots ----------
-show('<div class="sec">Five chatbots, run today</div>')
-for name in names:
-    for run in runs[name]:
-        where = run.get("network") or "cloud computer, USA"
+cols = st.columns(len(runs))
+for col, run in zip(cols, runs):
+    with col:
+        where = run.get("network", "cloud, USA")
         if run.get("blocked"):
-            show(f'<div class="row"><div><h3>{html.escape(run["name"])}</h3><div class="where">{where}, {day(run["date"])}</div></div>'
-                 f'<div class="blocked"><b>Stopped by a robot check.</b> {html.escape(run["blocked"])}</div>'
-                 f'<div class="num" style="color:{MUTED}">?<small>not measured</small></div></div>')
+            show(f'<div class="tile"><h3>{html.escape(run["name"])}</h3><div class="big" style="color:{MUTED};font-size:2.6rem;padding:14px 0 10px 0">BLOCKED</div>'
+                 f'<div class="lbl">blocked us as a robot</div>{link_svg(run)}'
+                 f'<div class="src">{where}, {day(run["date"])}</div></div>')
             continue
-        candidates = run["counts"].get("ghost ID", 0)
-        show(f'<div class="row"><div><h3>{html.escape(run["name"])}</h3><div class="where">{where}, {day(run["date"])}<br>'
-             f'{sum(run["requests"].values()):,} requests in 5 windows</div></div>'
-             f'<div>{dot_field(run)}</div>'
-             f'<div class="num" style="color:{GHOST if candidates else INK}">{candidates:,}<small>ghost ID candidates</small></div></div>')
+        t = tallies[run["name"]]
+        hot = t["strong suspect"] > 0
+        show(f'<div class="tile {"hot" if hot else ""}"><h3>{html.escape(run["name"])}</h3>'
+             f'<div class="big" style="color:{STRONG if hot else INK}">{t["strong suspect"]}</div>'
+             f'<div class="lbl">strong suspects</div>{link_svg(run)}'
+             f'<div class="src">{where}, {day(run["date"])}<br>{sum(run["requests"].values()):,} requests, '
+             f'{len(run["outside_sites"])} outside companies</div></div>')
 
-# ---------- one chatbot up close ----------
-show('<div class="sec">Follow the codes across the windows</div>')
-measured = [r for n in names for r in runs[n] if not r.get("blocked")]
+boxes = "".join(
+    f'<rect x="{20+n*70}" y="10" width="54" height="34" rx="4" fill="{STRONG if w != "C" else PAPER}" '
+    f'stroke="{STRONG if w != "C" else INK}" stroke-width="1.6"/><text x="{47+n*70}" y="33" text-anchor="middle" '
+    f'font-size="15" font-weight="800" fill="{PAPER if w != "C" else INK}">{w}</text><text x="{47+n*70}" y="62" '
+    f'text-anchor="middle" font-size="11" fill="{MUTED}">{WIN[w]}</text>' for n, w in enumerate(WINDOWS))
+show(f"""<div style="margin-top:14px;background:{PAPER};border:1px solid {LINE};border-radius:8px;padding:10px 14px">
+<svg viewBox="0 0 1100 72" width="100%" font-family="Public Sans">{boxes}
+<text x="390" y="24" font-size="15" font-weight="700" fill="{INK}">How to read it: 5 fresh windows, no cookies.</text>
+<text x="390" y="46" font-size="14" fill="{INK}">A code that comes back in every Chrome window, even with a new screen and time zone,</text>
+<text x="390" y="66" font-size="14" fill="{INK}">but not in Firefox, follows <tspan font-weight="800" fill="{STRONG}">the device</tspan>, not the cookies: a strong suspect.</text>
+</svg></div>""")
+
+# ---------- chart: what happened to every code ----------
+show('<div class="q">What happened to every code the chatbot gave me?</div>')
+show('<div class="legend">' + "".join(f'<span><i style="background:{c}"></i>{k}</span>' for k, c in zip(CLASSES, COLORS)) + "</div>")
+frame = pd.DataFrame([{"chatbot": name, "class": k, "codes": v, "order": CLASSES.index(k)}
+                      for name, t in tallies.items() for k, v in t.items()])
+if not frame.empty:
+    frame["share"] = frame["codes"] / frame.groupby("chatbot")["codes"].transform("sum")
+    bars = alt.Chart(frame).mark_bar(height=26).encode(
+        y=alt.Y("chatbot:N", sort=[r["name"] for r in measured], title=None,
+                axis=alt.Axis(labelFontSize=14, labelFontWeight=700, labelColor=INK, labelLimit=200)),
+        x=alt.X("codes:Q", stack="normalize", title=None, axis=alt.Axis(format="%", grid=False, labelColor=MUTED)),
+        color=alt.Color("class:N", scale=alt.Scale(domain=CLASSES, range=COLORS), legend=None),
+        order=alt.Order("order:Q"),
+        tooltip=["chatbot", "class", alt.Tooltip("codes:Q", format=","), alt.Tooltip("share:Q", format=".1%")],
+    ).properties(height=46 * len(tallies), background=PAPER).configure_view(stroke=None)
+    st.altair_chart(bars, width="stretch")
+
+left, right = st.columns(2)
+with left:
+    show('<div class="q">Who else got my data?</div>')
+    outside = pd.DataFrame([{"chatbot": r["name"], "outside companies": len(r["outside_sites"]),
+                             "which": ", ".join(r["outside_sites"][:12])} for r in measured])
+    if not outside.empty:
+        chart = alt.Chart(outside).mark_bar(color=INK, cornerRadiusEnd=4, height=22).encode(
+            y=alt.Y("chatbot:N", sort="-x", title=None,
+                    axis=alt.Axis(labelFontSize=13, labelFontWeight=700, labelColor=INK, labelLimit=200)),
+            x=alt.X("outside companies:Q", title="outside companies contacted",
+                    axis=alt.Axis(grid=False, labelColor=MUTED, titleColor=MUTED, tickMinStep=1, format="d")),
+            tooltip=["chatbot", "outside companies", "which"])
+        text = chart.mark_text(align="left", dx=6, fontSize=13, fontWeight=700, color=INK).encode(text="outside companies:Q")
+        st.altair_chart((chart + text).properties(height=230, background=PAPER).configure_view(stroke=None), width="stretch")
+with right:
+    show('<div class="q">Does every window get the same site?</div>')
+    load = pd.DataFrame([{"chatbot": r["name"], "window": f"{w} {WIN[w]}", "requests": r["requests"].get(w, 0)}
+                         for r in measured for w in WINDOWS])
+    if not load.empty:
+        load["vs A"] = load["requests"] / load.groupby("chatbot")["requests"].transform("first").clip(lower=1)
+        heat = alt.Chart(load).mark_rect(cornerRadius=4).encode(
+            x=alt.X("window:N", sort=[f"{w} {WIN[w]}" for w in WINDOWS], title=None,
+                    axis=alt.Axis(labelAngle=0, labelColor=INK, labelFontSize=11, orient="top")),
+            y=alt.Y("chatbot:N", sort=[r["name"] for r in measured], title=None,
+                    axis=alt.Axis(labelFontSize=13, labelFontWeight=700, labelColor=INK, labelLimit=200)),
+            color=alt.Color("vs A:Q", scale=alt.Scale(domain=[0.5, 1, 1.6], range=["#7FA6C9", "#EEF1F5", STRONG], clamp=True, interpolate="rgb"), legend=None),
+            tooltip=["chatbot", "window", "requests", alt.Tooltip("vs A:Q", format=".0%")])
+        label = heat.mark_text(fontSize=12, fontWeight=700).encode(text="requests:Q", color=alt.value(INK))
+        st.altair_chart((heat + label).properties(height=230, background=PAPER).configure_view(stroke=None), width="stretch")
+        st.caption("Requests per window. Orange: more than window A. Blue: fewer.")
+
+# ---------- evidence ----------
+show('<div class="q">Show me the evidence</div>')
 if measured:
-    pick = st.radio("Chatbot", [r["name"] for r in measured], horizontal=True, label_visibility="collapsed")
+    best = max(range(len(measured)), key=lambda i: tallies[measured[i]["name"]]["strong suspect"])
+    pick = st.radio("Chatbot", [r["name"] for r in measured], horizontal=True, label_visibility="collapsed", index=best)
     run = next(r for r in measured if r["name"] == pick)
-    picture, total = threads(run)
-    show(f'<div style="background:{PAPER};border:1px solid {LINE};border-radius:6px;padding:16px 18px">{picture}</div>')
-    if total > 12:
-        st.caption(f"Showing 12 of {total} codes that appeared in more than one window, candidates first.")
-    with st.expander("Every code of this run as a table"):
-        st.dataframe(pd.DataFrame(run["ids"]), width='stretch', hide_index=True)
+    items = sorted((i for i in run["ids"] if klass(i) != "forgot you"), key=lambda i: (CLASSES.index(klass(i)), i["site"]))[:14]
+    left_w, col, top, rh = 260, 96, 50, 28
+    width, height = left_w + col * 5 + 110, top + rh * max(len(items), 1) + 8
+    svg = [f'<svg width="100%" viewBox="0 0 {width} {height}" font-family="Public Sans">']
+    for n, w in enumerate(WINDOWS):
+        cx = left_w + col * n + col // 2
+        svg.append(f'<rect x="{cx-18}" y="4" width="36" height="24" rx="3" fill="{PAPER}" stroke="{INK}" stroke-width="1.4"/>'
+                   f'<text x="{cx}" y="21" text-anchor="middle" font-size="12" font-weight="800" fill="{INK}">{w}</text>'
+                   f'<text x="{cx}" y="42" text-anchor="middle" font-size="10" fill="{MUTED}">{WIN[w]}</text>')
+    for r, item in enumerate(items):
+        y = top + rh * r + rh // 2
+        color = COLORS[CLASSES.index(klass(item))]
+        seen = [n for n, c in enumerate(item["pattern"]) if c != "-"]
+        svg.append(f'<text x="0" y="{y+4}" font-size="12" fill="{INK}">{html.escape(item["site"])}</text>'
+                   f'<text x="{left_w-12}" y="{y+4}" text-anchor="end" font-size="10.5" fill="{MUTED}">{html.escape(item["where"])}</text>')
+        for a, b in zip(seen, seen[1:]):
+            svg.append(f'<line x1="{left_w+col*a+col//2}" y1="{y}" x2="{left_w+col*b+col//2}" y2="{y}" '
+                       f'stroke="{color}" stroke-width="4" stroke-linecap="round"/>')
+        for n in range(5):
+            cx = left_w + col * n + col // 2
+            svg.append(f'<circle cx="{cx}" cy="{y}" r="7" fill="{color}"/>' if n in seen else
+                       f'<circle cx="{cx}" cy="{y}" r="5" fill="none" stroke="{LINE}" stroke-width="1.6"/>')
+        svg.append(f'<text x="{left_w+col*5+8}" y="{y+4}" font-size="11" fill="{MUTED}" font-family="monospace">{html.escape(item["value"])}</text>')
+    if not items:
+        svg.append(f'<text x="0" y="{top+18}" font-size="14" fill="{MUTED}">No code came back in a second window.</text>')
+    svg.append("</svg>")
+    show(f'<div style="background:{PAPER};border:1px solid {LINE};border-radius:8px;padding:14px 16px">{"".join(svg)}</div>')
+    with st.expander("All codes of this run"):
+        table = pd.DataFrame(run["ids"])
+        if not table.empty:
+            table.insert(0, "class", [klass(i) for i in run["ids"]])
+        st.dataframe(table, width="stretch", hide_index=True)
 
-# ---------- where it hides ----------
-ICONS = {
-    "net": f'<svg width="56" height="36"><circle cx="10" cy="18" r="7" fill="{INK}"/><circle cx="46" cy="8" r="6" fill="none" stroke="{INK}" stroke-width="2"/><circle cx="46" cy="28" r="6" fill="none" stroke="{INK}" stroke-width="2"/><line x1="16" y1="15" x2="40" y2="9" stroke="{SAME}" stroke-width="2.5"/><line x1="16" y1="21" x2="40" y2="27" stroke="{SAME}" stroke-width="2.5"/></svg>',
-    "home": f'<svg width="56" height="36"><rect x="2" y="6" width="22" height="24" rx="3" fill="none" stroke="{INK}" stroke-width="2"/><rect x="34" y="6" width="20" height="24" rx="2" fill="{INK}"/><path d="M24 18 L34 18" stroke="{GHOST}" stroke-width="3"/></svg>',
-    "server": f'<svg width="56" height="36"><rect x="12" y="2" width="32" height="14" rx="2" fill="{INK}"/><rect x="12" y="20" width="32" height="14" rx="2" fill="{INK}"/><circle cx="38" cy="9" r="2.5" fill="{GHOST}"/><circle cx="38" cy="27" r="2.5" fill="{GHOST}"/></svg>',
-    "meta": f'<svg width="56" height="36"><circle cx="14" cy="18" r="11" fill="none" stroke="{INK}" stroke-width="2"/><circle cx="42" cy="18" r="11" fill="none" stroke="{INK}" stroke-width="2"/><path d="M25 18 L31 18" stroke="{GHOST}" stroke-width="3"/></svg>',
-}
-show('<div class="sec">Where the ghost ID can still hide</div>')
-show(f"""<div class="cards">
-<div class="card">{ICONS["home"]}<h4>Sent to the chatbot itself</h4>
-<p>Until today the tool only read what went to outside companies. A chatbot's own script can build a device code and send it home.</p>
-<p class="test">Now read with --first-party. The orange rings above are what it found: candidates, still to check by hand.</p></div>
-<div class="card">{ICONS["net"]}<h4>Your internet address</h4>
-<p>All five windows used the same connection. A code tied to it looks the same even in Firefox, so it lands in the amber pile.</p>
-<p class="test">Test: same chatbot from my laptop in Siegen. An amber code that changes there was tied to the network.</p></div>
-<div class="card">{ICONS["server"]}<h4>Inside their server</h4>
-<p>A server can compute the code from raw details and never send it back. Then nothing on the wire shows it, only its effect.</p>
-<p class="test">Test: use up the free messages, clear cookies, open a new window. If the limit stays, it knew me.</p></div>
-<div class="card">{ICONS["meta"]}<h4>Meta's account check</h4>
-<p>meta.ai redirected through instagram.com and facebook.com before it loaded. That is how Meta checks if you are logged in there.</p>
-<p class="test">Test: log in to Instagram, then open meta.ai logged out, and see if it greets me.</p></div>
+# ---------- where it can still hide ----------
+show('<div class="q">Where a ghost ID can still hide</div>')
+
+
+def icon(body):
+    return f'<svg width="44" height="30" viewBox="0 0 44 30">{body}</svg>'
+
+
+show(f"""<div class="hide">
+<div>{icon(f'<rect x="1" y="4" width="18" height="22" rx="3" fill="none" stroke="{INK}" stroke-width="2"/><rect x="26" y="4" width="17" height="22" rx="2" fill="{INK}"/><path d="M19 15 L26 15" stroke="{STRONG}" stroke-width="3"/>')}<b>Sent to the chatbot itself</b>Read since today.<span>Every suspect above came from here.</span></div>
+<div>{icon(f'<circle cx="8" cy="15" r="6" fill="{INK}"/><circle cx="36" cy="7" r="5" fill="none" stroke="{INK}" stroke-width="2"/><circle cx="36" cy="23" r="5" fill="none" stroke="{INK}" stroke-width="2"/><path d="M14 13 L31 8 M14 17 L31 22" stroke="{SAME}" stroke-width="2.5"/>')}<b>My internet address</b>Same in all 5 windows.<span>Test: the laptop run from Siegen.</span></div>
+<div>{icon(f'<rect x="8" y="1" width="28" height="12" rx="2" fill="{INK}"/><rect x="8" y="17" width="28" height="12" rx="2" fill="{INK}"/><circle cx="31" cy="7" r="2" fill="{STRONG}"/><circle cx="31" cy="23" r="2" fill="{STRONG}"/>')}<b>Inside their server</b>Never sent back.<span>Test: does the free-message limit survive clearing cookies?</span></div>
+<div>{icon(f'<circle cx="11" cy="15" r="9" fill="none" stroke="{INK}" stroke-width="2"/><circle cx="33" cy="15" r="9" fill="none" stroke="{INK}" stroke-width="2"/><path d="M20 15 L24 15" stroke="{STRONG}" stroke-width="3"/>')}<b>Meta's account check</b>meta.ai bounced via Instagram and Facebook.<span>Test: log in to Instagram, then open meta.ai.</span></div>
 </div>""")
 
-# ---------- proof and hand check ----------
-show('<div class="sec">Can the tool catch one at all?</div>')
-show(f"""<div class="cards" style="grid-template-columns:1fr 1fr">
-<div class="card"><h4>My fake chatbot with planted ghost IDs</h4><div class="d" style="font-size:2.6rem;font-weight:850">2 of 2 found</div>
-<p>One sent by the browser, one sent back by the server.</p></div>
-<div class="card"><h4>fingerprint.com, a real fingerprinting company</h4><div class="d" style="font-size:2.6rem;font-weight:850">Flagged</div>
-<p>Same code in both Chrome windows, but its ID travels encrypted, so the value itself stays hidden.</p></div></div>""")
+# ---------- can it catch one ----------
+show('<div class="q">Can the tool catch a ghost ID at all?</div>')
+check = pd.read_csv(DATA / "hand_check.csv") if (DATA / "hand_check.csv").exists() else pd.DataFrame()
+matches = int((check["match"].str.lower() == "yes").sum()) if not check.empty else 0
+a, b, c = st.columns(3)
+a.markdown(f'<div class="stat"><div class="big" style="color:{STRONG}">2 / 2</div><p>planted ghost IDs found on my fake chatbot</p></div>', unsafe_allow_html=True)
+b.markdown('<div class="stat"><div class="big">Flagged</div><p>fingerprint.com, a real fingerprinting company</p></div>', unsafe_allow_html=True)
+c.markdown(f'<div class="stat"><div class="big">{matches} / {len(check)}</div><p>tool results that matched my own browser, checked by hand</p></div>', unsafe_allow_html=True)
+if not check.empty:
+    with st.expander("The hand check"):
+        st.dataframe(check, width="stretch", hide_index=True)
 
-if (DATA / "hand_check.csv").exists():
-    check = pd.read_csv(DATA / "hand_check.csv")
-    style = {"yes": "yes", "no": "no"}
-    matches = (check["match"].str.lower() == "yes").sum()
-    show(f'<div class="sec">Checked by hand: {matches} of {len(check)} match</div>')
-    show('<div class="badges">' + "".join(
-        f'<span class="badge {style.get(str(m).lower(), "partly")}" title="{html.escape(str(r))}">'
-        f'{html.escape(str(o).split(":")[0])}: {html.escape(str(m))}</span>'
-        for o, m, r in zip(check["observation"], check["match"], check["what_I_found_by_hand"])) + "</div>")
-    with st.expander("What I found by hand"):
-        st.dataframe(check, width='stretch', hide_index=True)
-
-st.markdown(f"[Code and every run on GitHub]({REPO}) | [How the data was collected]({REPO}/blob/main/data/HOW_COLLECTED.md) "
-            f"| [What broke on real data]({REPO}/issues/1)")
+st.markdown(f"<br>[Code and runs on GitHub]({REPO}) | [How the data was collected]({REPO}/blob/main/data/HOW_COLLECTED.md) "
+            f"| [What broke on real data]({REPO}/issues/1)", unsafe_allow_html=True)
