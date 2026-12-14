@@ -49,6 +49,19 @@ html, body, .stApp, p, li, label, .stMarkdown {{ font-family: 'Public Sans', san
 .stat {{ background:{PAPER}; border:1px solid {LINE}; border-radius:8px; padding:14px 16px; }}
 .stat .big {{ font-family:'Archivo',sans-serif; font-stretch:75%; font-weight:850; font-size:2.4rem; line-height:1; }}
 .stat p {{ margin:4px 0 0 0; font-size:0.85rem; color:{MUTED}; }}
+.two {{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 0 0; }}
+.panel {{ background:{PAPER}; border:1px solid {LINE}; border-radius:8px; padding:12px 16px; position:relative; }}
+.panel.hotp {{ border-color:{STRONG}; }}
+.panel p {{ margin:4px 0 0 0; font-size:0.95rem; color:{INK}; }}
+.tag {{ display:inline-block; background:{INK}; color:{PAPER}; font-size:0.75rem; font-weight:700; padding:2px 10px; border-radius:20px; }}
+.steps {{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }}
+.steps div {{ background:{PAPER}; border:1px solid {LINE}; border-radius:8px; padding:12px 14px; font-size:0.9rem; color:{INK}; }}
+.steps .n {{ border:none; padding:0; background:none; font-family:'Archivo',sans-serif; font-stretch:62%; font-weight:900; font-size:2.4rem; line-height:1; color:{STRONG}; }}
+.say {{ font-size:0.86rem; color:{INK}; margin:6px 0 2px 0; min-height:3.6em; }}
+.answer {{ background:{INK}; color:{PAPER}; border-radius:8px; padding:20px 24px; }}
+.answer .big {{ font-family:'Archivo',sans-serif; font-stretch:75%; font-weight:900; font-size:2.6rem; line-height:1; }}
+.answer p {{ color:{PAPER}; font-size:1.05rem; margin:8px 0 0 0; max-width:75ch; }}
+@media (max-width: 900px) {{ .two, .steps {{ grid-template-columns:1fr; }} }}
 @media (max-width: 900px) {{ .hide {{ grid-template-columns:1fr 1fr; }} }}
 </style>""", unsafe_allow_html=True)
 
@@ -110,12 +123,47 @@ def link_svg(run):
     return "".join(out)
 
 
+def say(run, t):
+    if t["strong suspect"]:
+        return (f'{t["strong suspect"]} code{"s" if t["strong suspect"] > 1 else ""} came back in every Chrome window '
+                f'but not in Firefox. To check by hand.')
+    return "No code followed the device. Every window was a new person to it."
+
+
 # ---------- top ----------
 strong_total = sum(t["strong suspect"] for t in tallies.values())
 show(f"""<div class="top"><h1>Does a chatbot recognise me after I clear my cookies?</h1>
 <div style="text-align:right"><div style="font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:3.6rem;line-height:1;color:{STRONG}">{strong_total}</div>
 <div style="font-weight:700;color:{MUTED};font-size:0.85rem">strong suspects across {len(runs)} runs<br>0 confirmed yet</div></div></div>""")
 
+# ---------- what is a ghost ID ----------
+show(f"""<div class="two">
+<div class="panel"><div class="tag">Normal</div>
+<svg viewBox="0 0 420 92" width="100%" font-family="Public Sans">
+<rect x="4" y="18" width="70" height="52" rx="6" fill="{PAPER}" stroke="{INK}" stroke-width="2"/><text x="39" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="{INK}">You</text>
+<rect x="96" y="30" width="62" height="28" rx="4" fill="{SAME}"/><text x="127" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="{PAPER}">cookie</text>
+<path d="M170 44 L214 44" stroke="{MUTED}" stroke-width="2" marker-end="url(#ar)"/>
+<text x="250" y="40" font-size="13" fill="{INK}">delete cookies</text><text x="250" y="60" font-size="13" font-weight="800" fill="#1E8C7E">site forgets you</text>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="{MUTED}"/></marker></defs></svg>
+<p>A cookie is a name tag the site gives you. Delete it and you are a stranger again.</p></div>
+<div class="panel hotp"><div class="tag" style="background:{STRONG}">Ghost ID</div>
+<svg viewBox="0 0 420 92" width="100%" font-family="Public Sans">
+<rect x="4" y="18" width="70" height="52" rx="6" fill="{PAPER}" stroke="{STRONG}" stroke-width="2"/><text x="39" y="40" text-anchor="middle" font-size="10" fill="{MUTED}">screen, GPU,</text><text x="39" y="54" text-anchor="middle" font-size="10" fill="{MUTED}">time zone...</text>
+<rect x="96" y="30" width="62" height="28" rx="4" fill="{STRONG}"/><text x="127" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="{PAPER}">x7Kq2Z</text>
+<path d="M170 44 L214 44" stroke="{MUTED}" stroke-width="2" marker-end="url(#ar)"/>
+<text x="250" y="40" font-size="13" fill="{INK}">delete cookies</text><text x="250" y="60" font-size="13" font-weight="800" fill="{STRONG}">still recognised</text></svg>
+<p>A ghost ID is a code built from your device itself. Deleting cookies does not remove it.</p></div></div>""")
+
+# ---------- how the test works ----------
+show('<div class="q">How the test works</div>')
+steps = [("Open", "the chatbot in a brand-new browser window. No cookies, no login."),
+         ("Type", "\u201chello, what is the weather like today\u201d and wait."),
+         ("Record", "every message the page sends and receives. Hundreds per visit."),
+         ("Repeat", "5 times: Chrome, Chrome again, Firefox, a bigger screen, New York time."),
+         ("Compare", "the codes. One that comes back in every Chrome window but not in Firefox follows the device.")]
+show('<div class="steps">' + "".join(f'<div><div class="n">{i}</div><b>{a}</b> {b}</div>' for i, (a, b) in enumerate(steps, 1)) + "</div>")
+
+show('<div class="q">What my 5 runs found</div>')
 cols = st.columns(len(runs))
 for col, run in zip(cols, runs):
     with col:
@@ -123,6 +171,7 @@ for col, run in zip(cols, runs):
         if run.get("blocked"):
             show(f'<div class="tile"><h3>{html.escape(run["name"])}</h3><div class="big" style="color:{MUTED};font-size:2.6rem;padding:14px 0 10px 0">BLOCKED</div>'
                  f'<div class="lbl">blocked us as a robot</div>{link_svg(run)}'
+                 f'<div class="say">Saw an automated browser and stopped it at a robot check. No result.</div>'
                  f'<div class="src">{where}, {day(run["date"])}</div></div>')
             continue
         t = tallies[run["name"]]
@@ -130,6 +179,7 @@ for col, run in zip(cols, runs):
         show(f'<div class="tile {"hot" if hot else ""}"><h3>{html.escape(run["name"])}</h3>'
              f'<div class="big" style="color:{STRONG if hot else INK}">{t["strong suspect"]}</div>'
              f'<div class="lbl">strong suspects</div>{link_svg(run)}'
+             f'<div class="say">{say(run, t)}</div>'
              f'<div class="src">{where}, {day(run["date"])}<br>{sum(run["requests"].values()):,} requests, '
              f'{len(run["outside_sites"])} outside companies</div></div>')
 
@@ -161,6 +211,7 @@ if not frame.empty:
         tooltip=["chatbot", "class", alt.Tooltip("codes:Q", format=","), alt.Tooltip("share:Q", format=".1%")],
     ).properties(height=46 * len(tallies), background=PAPER).configure_view(stroke=None)
     st.altair_chart(bars, width="stretch")
+    st.caption("Each bar is 100% of the codes one chatbot handed out. Grey is good: a fresh code every time.")
 
 left, right = st.columns(2)
 with left:
@@ -191,10 +242,10 @@ with right:
             tooltip=["chatbot", "window", "requests", alt.Tooltip("vs A:Q", format=".0%")])
         label = heat.mark_text(fontSize=12, fontWeight=700).encode(text="requests:Q", color=alt.value(INK))
         st.altair_chart((heat + label).properties(height=230, background=PAPER).configure_view(stroke=None), width="stretch")
-        st.caption("Requests per window. Orange: more than window A. Blue: fewer.")
+        st.caption("Messages per window. Orange: more than window A, blue: fewer. A different number means a different site.")
 
 # ---------- evidence ----------
-show('<div class="q">Show me the evidence</div>')
+show('<div class="q">The evidence: each line is one code, followed across the 5 windows</div>')
 if measured:
     best = max(range(len(measured)), key=lambda i: tallies[measured[i]["name"]]["strong suspect"])
     pick = st.radio("Chatbot", [r["name"] for r in measured], horizontal=True, label_visibility="collapsed", index=best)
@@ -231,6 +282,12 @@ if measured:
         if not table.empty:
             table.insert(0, "class", [klass(i) for i in run["ids"]])
         st.dataframe(table, width="stretch", hide_index=True)
+
+# ---------- the answer ----------
+show('<div class="q">So, does a chatbot recognise me after I clear my cookies?</div>')
+show(f"""<div class="answer"><div class="big" style="color:{STRONG}">Not proven yet.</div>
+<p><b>{strong_total} suspicious codes</b> in {sum(1 for t in tallies.values() if t["strong suspect"])} of {len(runs)} chatbots behaved like ghost IDs:
+the same in every Chrome window, gone in Firefox. Next step: check each one by hand to see if it really comes from the device.</p></div>""")
 
 # ---------- where it can still hide ----------
 show('<div class="q">Where a ghost ID can still hide</div>')
