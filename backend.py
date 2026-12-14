@@ -16,6 +16,7 @@ It looks in three places:
 Writes output/result.csv and output/about.json.
 """
 import argparse
+import base64
 import csv
 import json
 import re
@@ -45,6 +46,8 @@ SKIP_ANSWER_HEADERS = {"date", "etag", "last-modified", "expires", "cache-contro
 ANSWER_TYPES = ("json", "text/plain")  # scripts, pages and styles are the same files for everyone
 MAX_ANSWER = 20_000  # characters of an answer that are read
 CHATBOT_ITSELF = "the chatbot itself"
+# Load-balancer cookies name the server machine that answered, not the visitor (ASLBSA on copilot.com, Dec 14).
+SERVER_COOKIES = ("aslbsa", "arraffinity", "awsalb", "awselb", "bigipserver", "__cflb", "ak_bmsc")
 # Bot-check companies: their codes show up only when a visit is challenged, which is not tracking.
 ROBOT_CHECK_SITES = {"cloudflare.com", "hcaptcha.com", "arkoselabs.com"}
 
@@ -57,11 +60,21 @@ def site_of(host):
     return ".".join(parts[-2:])
 
 
+def encoded_text(token):
+    """Base64 that decodes to readable text with an address in it, like aHR0cHM6Ly93d3cubWV0YS5haS8
+    (https://www.meta.ai/): it hides the page address, not a visitor (meta.ai, Dec 14)."""
+    try:
+        text = base64.urlsafe_b64decode(token + "=" * (-len(token) % 4)).decode("ascii")
+    except ValueError:
+        return False
+    return text.isprintable() and ("://" in text or text.startswith("/"))
+
+
 def looks_like_an_id(token):
-    """Long, and a mix of letters and digits: plain words and plain numbers are left out."""
+    """Long, and a mix of letters and digits: plain words, plain numbers and encoded addresses are left out."""
     letters = sum(ch.isalpha() for ch in token)
     digits = sum(ch.isdigit() for ch in token)
-    return len(token) >= MIN_LENGTH and letters >= 2 and digits >= 1
+    return len(token) >= MIN_LENGTH and letters >= 2 and digits >= 1 and not encoded_text(token)
 
 
 def texts_of(request, with_path=True):
@@ -84,8 +97,11 @@ def texts_of_answer(response, cookies_only=False):
     """Every part of a server's answer that can carry an ID: cookies, headers, short text answers."""
     for header in response.get("headers", []):
         name = header.get("name", "").lower()
+        value = header.get("value") or ""
+        if name == "set-cookie" and value.strip().lower().startswith(SERVER_COOKIES):
+            continue
         if name == "set-cookie" or (not cookies_only and name not in SKIP_ANSWER_HEADERS):
-            yield unquote(header.get("value") or "")
+            yield unquote(value)
     content = response.get("content") or {}
     if not cookies_only and content.get("encoding") != "base64" \
             and any(kind in (content.get("mimeType") or "") for kind in ANSWER_TYPES):

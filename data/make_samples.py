@@ -20,6 +20,11 @@ def har(fp, dc, session, ref, visitor, request_id, device_cookie, gpu, bundle, r
         entry(f"https://chat.example/c/{session}"),
         entry(f"https://api.chat.example/send?session={session}", "POST", body=json.dumps({"text": "hello", "gpu": gpu}),
               answer_headers={"Set-Cookie": f"__dev={device_cookie}; Path=/"}),
+        # A cookie with the page address in base64, the same for everyone (meta.ai, Dec 14); Firefox did not get it.
+        entry("https://chat.example/", answer_type="text/html",
+              answer_headers={"Set-Cookie": "cycle=1797262518212~aHR0cHM6Ly9jaGF0LmV4YW1wbGUv; Max-Age=600"} if "UHD" in gpu else {}),
+        # A load-balancer cookie: both Chromium windows hit the same server machine (copilot.com, Dec 14).
+        entry("https://api.chat.example/hello", answer_headers={"Set-Cookie": "ASLBSA=0003482c8e1f7a9b" if "UHD" in gpu else "ASLBSA=0007d51e2c4a9f30"}),
         entry("https://www.googletagmanager.com/gtm.js?id=GTM-K7XQ2PL"),
         entry(f"https://fp.adnet-example.test/collect?fpid={fp}&ev=pageview", headers={"Referer": "https://chat.example/"}),
         entry("https://fp.adnet-example.test/beacon", "POST", body=json.dumps({"device": fp, "screen": "1920x1080"})),

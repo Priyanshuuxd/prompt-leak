@@ -64,6 +64,14 @@ class SampleVisits(unittest.TestCase):
         values = {row["value"] for row in self.rows}
         self.assertFalse({"unauth-faq-48dfb92981", "unauth-faq-7c2e10ab33"} & values)
 
+    def test_a_load_balancer_cookie_is_not_an_id(self):
+        # copilot.com, Dec 14: ASLBSA names the server machine that answered, not the visitor.
+        self.assertNotIn("0003482c8e1f7a9b", {row["value"] for row in self.rows})
+
+    def test_an_address_in_base64_is_not_an_id(self):
+        # meta.ai, Dec 14: aHR0cHM6Ly93d3cubWV0YS5haS8 is https://www.meta.ai/ in base64, the same for everyone.
+        self.assertNotIn("aHR0cHM6Ly9jaGF0LmV4YW1wbGUv", {row["value"] for row in self.rows})
+
     def test_file_names_inside_any_text_are_not_ids(self):
         self.assertNotIn("google-logo_40", {row["value"] for row in self.rows})
 
