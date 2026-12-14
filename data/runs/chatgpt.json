@@ -1,0 +1,7 @@
+{
+ "name": "ChatGPT", "chatbot": "chatgpt.com", "date": "2026-12-14",
+ "network": "cloud computer, USA",
+ "blocked": "Cloudflare showed a robot check in the first window, so the tool stopped. A robot check is itself recognition: it decided we were not a normal visitor.",
+ "windows": {"A": "Chrome", "B": "Chrome again", "C": "Firefox", "D": "other screen", "E": "New York time"},
+ "requests": {}, "first_party": true, "counts": {}, "outside_sites": [], "ids": [], "details": [], "ghost_sites": []
+}
