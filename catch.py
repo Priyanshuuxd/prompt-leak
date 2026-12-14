@@ -19,13 +19,33 @@ import json
 import sys
 from pathlib import Path
 
-from backend import OUTPUT, entries_by_site, ids_by_site, site_of, texts_of
+from backend import OUTPUT, TOKEN, entries_by_site, ids_by_site, site_of, texts_of
 
 REAL, FAKE1, FAKE2 = ("A", "B"), ("F", "G"), ("H",)
 WINDOWS = ["A", "B", "F", "G", "H", "C"]
 PLANTED_MARKS = {"TestGPU 4141": "made-up graphics card 1", "TestGPU 7272": "made-up graphics card 2",
                  "GhostTest": "made-up graphics card maker", "1371x917": "made-up screen 1", "1543x1027": "made-up screen 2"}
-COLUMNS = ["site", "where", "value", "seen_in", "verdict", "partner"]
+COLUMNS = ["site", "where", "value", "seen_in", "verdict", "partner", "source"]
+# Bot checks that run on the chatbot's own address (Perplexity, Dec 14: Cloudflare's /cdn-cgi/challenge-platform).
+BOT_CHECK_PATHS = {"/cdn-cgi/challenge-platform": "Cloudflare bot check"}
+
+
+def sources(har):
+    """{value: address it was sent to, without the query} for one log, to group the pieces of one finding."""
+    found = {}
+    for _, request, response in entries_by_site(har):
+        url = request.get("url", "").split("?")[0]
+        text = "\n".join(texts_of(request))
+        for token in set(TOKEN.findall(text)):
+            found.setdefault(token, url)
+    return found
+
+
+def label(url):
+    for path, name in BOT_CHECK_PATHS.items():
+        if path in url:
+            return f"{name} ({url.split('/')[2]})"
+    return url[:80]
 
 
 def presence(logs, own, first_party=True):
@@ -108,6 +128,10 @@ def main(argv=None):
         print(f"Missing visits {', '.join(missing)}. Run: collect.py <address> --all --plant")
         return 1
     rows, _ = judge(logs, own, other)
+    where_sent = sources(logs["A"])
+    for r in rows:
+        sent_to = where_sent.get(r["value"], "")
+        r["source"] = label(sent_to) if sent_to else ("sent back by the server" if "came back" in r["where"] else "")
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     with (out / "caught.csv").open("w", encoding="utf-8", newline="") as file:
@@ -116,9 +140,15 @@ def main(argv=None):
         writer.writerows(rows)
     caught = [r for r in rows if r["verdict"].startswith("CAUGHT")]
     raw = [r for r in rows if r["verdict"].startswith("device details sent")]
+    findings = {}
+    for r in caught:
+        findings.setdefault((r["site"], r["source"]), []).append(r)
+    print(f"{len(findings)} findings caught ({len(caught)} code pieces):")
+    for (site, source), pieces in findings.items():
+        print(f"  CAUGHT {site}: {source or 'unknown address'}, {len(pieces)} piece(s)")
     print(f"{len(caught)} ghost IDs caught, {len(raw)} made-up device details sent raw, "
           f"{sum(r['verdict'].startswith('cleared') for r in rows)} cleared by another computer.")
-    for r in caught + raw:
+    for r in raw:
         print(f"  {r['verdict'][:40]:40} {r['site']:24} {r['where']:20} {r['value'][:10]}... in {r['seen_in']}")
     print(f"Saved {out / 'caught.csv'}")
     return 0

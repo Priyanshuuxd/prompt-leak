@@ -283,11 +283,45 @@ if measured:
             table.insert(0, "class", [klass(i) for i in run["ids"]])
         st.dataframe(table, width="stretch", hide_index=True)
 
+# ---------- the decisive test ----------
+CATCH = DATA / "catch_results.csv"
+if CATCH.exists():
+    show('<div class="q">The decisive test: pretend to be another computer</div>')
+    pretend = "".join(
+        f'<rect x="{20+i*88}" y="8" width="70" height="40" rx="5" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>'
+        f'<text x="{55+i*88}" y="33" text-anchor="middle" font-size="15" font-weight="800" fill="{text}">{w}</text>'
+        f'<text x="{55+i*88}" y="66" text-anchor="middle" font-size="11" fill="{MUTED}">{label}</text>'
+        for i, (w, label, fill, stroke, text) in enumerate([
+            ("A", "my laptop", PAPER, INK, INK), ("F", "fake PC 1", "#DCE7F2", "#5B8DB8", INK), ("B", "my laptop", PAPER, INK, INK),
+            ("G", "fake PC 1", "#DCE7F2", "#5B8DB8", INK), ("H", "fake PC 2", "#EFE3F5", "#8E6BB0", INK)]))
+    show(f"""<div class="panel" style="margin-bottom:10px"><svg viewBox="0 0 1100 74" width="100%" font-family="Public Sans">{pretend}
+<text x="480" y="22" font-size="14" font-weight="700" fill="{INK}">Same browser, same internet, minutes apart. Only the device is faked:</text>
+<text x="480" y="42" font-size="13.5" fill="{INK}">13 CPU cores, graphics card "TestGPU 4141", screen 1371x917.</text>
+<text x="480" y="62" font-size="13.5" fill="{INK}">A code that is the same for A and B, the same for F and G, but different between them is <tspan font-weight="800" fill="{STRONG}">caught</tspan>.</text>
+</svg></div>""")
+    results = pd.read_csv(CATCH)
+    cells = []
+    for _, r in results.iterrows():
+        measured_ok = not pd.isna(r["caught"])
+        caught = int(r["caught"]) if measured_ok else "?"
+        color = (STRONG if caught else "#1E8C7E") if measured_ok else MUTED
+        cells.append(f'<div class="tile {"hot" if measured_ok and caught else ""}"><h3>{html.escape(str(r["name"]))}</h3>'
+                     f'<div class="big" style="color:{color}">{caught}</div><div class="lbl">ghost IDs caught</div>'
+                     f'<div class="say">{html.escape(str(r["note"]))}</div></div>')
+    show(f'<div style="display:grid;grid-template-columns:repeat({len(cells)},minmax(0,1fr));gap:12px">{"".join(cells)}</div>')
+    st.caption("Proof that the test works: on my fake chatbot it caught both hidden ghost IDs and nothing else (test_demo.py).")
+
 # ---------- the answer ----------
 show('<div class="q">So, does a chatbot recognise me after I clear my cookies?</div>')
-show(f"""<div class="answer"><div class="big" style="color:{STRONG}">Not proven yet.</div>
-<p><b>{strong_total} suspicious codes</b> in {sum(1 for t in tallies.values() if t["strong suspect"])} of {len(runs)} chatbots behaved like ghost IDs:
-the same in every Chrome window, gone in Firefox. Next step: check each one by hand to see if it really comes from the device.</p></div>""")
+if CATCH.exists():
+    show(f"""<div class="answer"><div class="big" style="color:{STRONG}">One device fingerprint caught.</div>
+<p>When my tool pretended to be a different computer, only <b>Cloudflare's bot check on Perplexity</b> sent a code that
+follows the device: the same in fresh windows, different on a fake PC. Copilot, Meta AI and Gemini read 8 to 15 device
+features, but sent nothing that changes with them. The {strong_total} earlier suspects were page labels, a bot check and noise.
+Still unseen: codes kept on their servers, and my internet address.</p></div>""")
+else:
+    show(f"""<div class="answer"><div class="big" style="color:{STRONG}">Not proven yet.</div>
+<p><b>{strong_total} suspicious codes</b> behaved like ghost IDs. Next step: check each one by hand.</p></div>""")
 
 # ---------- where it can still hide ----------
 show('<div class="q">Where a ghost ID can still hide</div>')

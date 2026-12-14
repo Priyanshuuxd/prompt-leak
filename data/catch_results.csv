@@ -1,0 +1,6 @@
+name,caught,note
+ChatGPT,,"Not measured: Cloudflare stopped the automated browser at a robot check."
+Copilot,0,"Read 12 device features. No code changed with the device. Its experiment group did: P-R-1437042 only on the real device."
+Perplexity,1,"Caught: Cloudflare's bot check on perplexity.ai sends a device packet. Same in fresh windows, different on a fake PC."
+Meta AI,0,"Read 8 device features. No code changed with the device."
+Gemini,0,"Read 15 device features. No code changed with the device."
